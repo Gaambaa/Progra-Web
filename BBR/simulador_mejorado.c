@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
     if (argc >= 3) BASE_RTT_MS  = atof(argv[2]);
     if (argc >= 4) TOTAL_ROUNDS = atoi(argv[3]);
 
-    /* MEJORA: validamos que los parametros tengan sentido. Si el usuario
+    /* MEJORA 1: validamos que los parametros tengan sentido. Si el usuario
        pone un numero negativo o cero en el ancho de banda, el RTT o la
        cantidad de rounds, el programa avisa el error y se detiene, en vez
        de seguir corriendo con valores que no tienen sentido fisico. */
@@ -96,6 +96,12 @@ int main(int argc, char **argv) {
     int probe_bw_cycle_idx = 0;
     int rounds_since_rtprop_update = 0;
     int probe_rtt_rounds_left = 0;
+
+    /* MEJORA 2: contadores y acumuladores para el resumen final */
+    int rounds_in_phase[4] = {0, 0, 0, 0};
+    double sum_btlbw = 0.0;
+    double max_delay = 0.0;
+    int max_delay_round = 0;
 
     printf("%-4s %-10s %10s %10s %10s %10s %10s %10s\n",
            "Rnd", "Fase", "BtlBw(Mbps)", "RTprop(ms)", "BDP(KB)",
@@ -137,6 +143,14 @@ int main(int argc, char **argv) {
         }
         rtprop = filter_update(&rtprop_f, 10000, round, rtt_sample, is_less);
 
+        /* MEJORA 2: acumulamos datos para el resumen final */
+        rounds_in_phase[phase]++;
+        sum_btlbw += btlbw;
+        if (queue_delay_ms > max_delay) {
+            max_delay = queue_delay_ms;
+            max_delay_round = round;
+        }
+
         printf("%-4d %-10s %10.2f %10.2f %10.2f %10.2f %10.2f %10.2f\n",
                round, phase_name(phase),
                btlbw * 8 / 1e6, rtprop, bdp / 1024.0,
@@ -173,6 +187,16 @@ int main(int argc, char **argv) {
                 break;
         }
     }
+
+    /* MEJORA 2: resumen estadistico al final de la simulacion */
+    printf("\n--- Resumen de la simulacion ---\n");
+    printf("Rounds totales:        %d\n", TOTAL_ROUNDS);
+    printf("Rounds en STARTUP:     %d\n", rounds_in_phase[STARTUP]);
+    printf("Rounds en DRAIN:       %d\n", rounds_in_phase[DRAIN]);
+    printf("Rounds en PROBE_BW:    %d\n", rounds_in_phase[PROBE_BW]);
+    printf("Rounds en PROBE_RTT:   %d\n", rounds_in_phase[PROBE_RTT]);
+    printf("BtlBw promedio:        %.2f Mbps\n", (sum_btlbw / TOTAL_ROUNDS) * 8 / 1e6);
+    printf("Delay maximo:          %.2f ms (en el round %d)\n", max_delay, max_delay_round);
 
     return 0;
 }
