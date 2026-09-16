@@ -111,7 +111,13 @@ int main(int argc, char **argv) {
         double queue_delay_ms = (phys_bw_Bps > 0) ? (queue_bytes / phys_bw_Bps) * 1000.0 : 0.0;
         double rtt_sample = BASE_RTT_MS + queue_delay_ms;
 
-        btlbw  = filter_update(&btlbw_f, 10, round, delivery_rate, is_greater);
+        /* FIX: en DRAIN mandamos menos datos a propósito para vaciar la cola.
+           Antes esa velocidad "achicada" se guardaba como si fuera lo máximo
+           que aguanta la red, y bajaba cada vez más hasta casi cero. Ahora
+           no actualizamos ese valor mientras estamos en DRAIN o PROBE_RTT. */
+        if (phase != DRAIN && phase != PROBE_RTT) {
+            btlbw = filter_update(&btlbw_f, 10, round, delivery_rate, is_greater);
+        }
         rtprop = filter_update(&rtprop_f, 10000, round, rtt_sample, is_less);
 
         printf("%-4d %-10s %10.2f %10.2f %10.2f %10.2f %10.2f %10.2f\n",
@@ -127,7 +133,11 @@ int main(int argc, char **argv) {
                 if (startup_flat_rounds >= 3) { phase = DRAIN; }
                 break;
             case DRAIN:
-                if (cwnd <= bdp * 1.05) { phase = PROBE_BW; probe_bw_cycle_idx = 0; }
+                /* FIX: la condicion original nunca se cumplia porque cwnd
+                   siempre se recalcula como el doble de bdp en esta fase,
+                   entonces se quedaba atascado en DRAIN para siempre. Ahora
+                   nos fijamos si la cola ya se vacio (delay casi cero). */
+                if (queue_delay_ms <= 1.0) { phase = PROBE_BW; probe_bw_cycle_idx = 0; }
                 break;
             case PROBE_BW:
                 probe_bw_cycle_idx = (probe_bw_cycle_idx + 1) % 8;
