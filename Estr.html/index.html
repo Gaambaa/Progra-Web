@@ -5,367 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Guía de fundamentos de Python para programadores que ya conocen Java.">
   <title>Python para Java</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <style>
-    :root {
-      --bg: #f6f6f6;
-      --surface: #ffffff;
-      --text: #111111;
-      --muted: #5c5c5c;
-      --border: #e3e3e3;
-      --accent: #111111;
-      --on-accent: #ffffff;
-      --accent-soft: #ececec;
-      --python: #111111;
-      --java: #e76f00;
-      --code-bg: #0d1117;
-      --inline-code-bg: #efefef;
-      --note-bg: #fff8e1;
-      --note-border: #ffd43b;
-      --sidebar-w: 280px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0a0a0a;
-        --surface: #141414;
-        --text: #e4e7ec;
-        --muted: #a0a0a0;
-        --border: #2a2a2a;
-        --accent: #f2f2f2;
-        --on-accent: #111111;
-        --accent-soft: #262626;
-        --inline-code-bg: #222222;
-        --note-bg: #2a2512;
-        --note-border: #c9a326;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --text: #e4e7ec;
-      --muted: #a0a0a0;
-      --border: #2a2a2a;
-      --accent: #f2f2f2;
-      --on-accent: #111111;
-      --accent-soft: #262626;
-      --inline-code-bg: #222222;
-      --note-bg: #2a2512;
-      --note-border: #c9a326;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.65 "Inter", system-ui, sans-serif;
-    }
-    a { color: var(--accent); text-decoration-thickness: 1px; }
-    code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
-
-    /* ---------- Barra lateral ---------- */
-    .sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: var(--sidebar-w);
-      overflow-y: auto;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 24px 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin: 0 8px 20px;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .brand .logo {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--python) 50%, #ffd43b 50%);
-      color: #fff;
-      font-size: .8rem;
-    }
-    .sidebar ol { list-style: none; margin: 0; padding: 0; }
-    .sidebar li a {
-      display: flex;
-      gap: 10px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .9rem;
-      line-height: 1.35;
-    }
-    .sidebar li a:hover { background: var(--accent-soft); color: var(--text); }
-    .sidebar li a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .sidebar .num { min-width: 20px; text-align: right; opacity: .7; }
-
-    /* ---------- Contenido ---------- */
-    main {
-      margin-left: var(--sidebar-w);
-      padding: 48px 56px 80px;
-      max-width: calc(var(--sidebar-w) + 960px);
-    }
-    header.hero { margin-bottom: 40px; }
-    header.hero h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 12px; }
-    .lead { font-size: 1.15rem; color: var(--muted); }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .badge {
-      font-size: .8rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-    }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 32px;
-      margin-bottom: 28px;
-    }
-    section h2 {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 16px;
-      font-size: 1.6rem;
-    }
-    section h2 .num {
-      display: grid;
-      place-items: center;
-      flex: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 1rem;
-    }
-    h3 { margin: 28px 0 8px; font-size: 1.2rem; }
-
-    :not(pre) > code {
-      background: var(--inline-code-bg);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: .88em;
-    }
-
-    figure.code {
-      margin: 16px 0;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--code-bg);
-      border: 1px solid #1f2630;
-      min-width: 0;
-    }
-    figure.code figcaption {
-      padding: 6px 14px;
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: #9aa4b2;
-      background: #161b22;
-      border-bottom: 1px solid #1f2630;
-    }
-    figure.code-java figcaption { color: var(--java); }
-    figure.code-python figcaption { color: #ffd43b; }
-    figure.code pre { margin: 0; overflow-x: auto; }
-    figure.code pre code {
-      display: block;
-      padding: 14px 16px;
-      font-size: .87rem;
-      line-height: 1.55;
-      background: transparent;
-      color: #e6edf3;
-    }
-
-    .compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 16px 0;
-    }
-    .compare figure.code { margin: 0; }
-
-    .table-wrap { overflow-x: auto; margin: 16px 0; }
-    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--accent-soft); font-weight: 600; }
-    tbody tr:hover { background: var(--accent-soft); }
-
-    aside.note {
-      margin: 16px 0;
-      padding: 12px 16px;
-      background: var(--note-bg);
-      border-left: 4px solid var(--note-border);
-      border-radius: 6px;
-    }
-    aside.note p { margin: 0; }
-
-    ol.exercises { padding-left: 1.4em; }
-    ol.exercises li { margin-bottom: 8px; }
-
-    details {
-      margin-top: 20px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 16px;
-    }
-    details summary { cursor: pointer; font-weight: 600; }
-
-    footer {
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-    footer ul { padding-left: 1.2em; }
-
-    .theme-toggle {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 20;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-    .menu-toggle { display: none; }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1100px) {
-      .compare { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 860px) {
-      .sidebar {
-        transform: translateX(-100%);
-        transition: transform .25s ease;
-        z-index: 30;
-        box-shadow: 0 0 40px rgba(0, 0, 0, .25);
-      }
-      .sidebar.open { transform: none; }
-      .menu-toggle {
-        display: block;
-        position: fixed;
-        top: 16px;
-        left: 16px;
-        z-index: 20;
-        padding: 8px 14px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text);
-        font: inherit;
-        cursor: pointer;
-      }
-      main { margin-left: 0; padding: 72px 16px 48px; }
-      header.hero h1 { font-size: 1.8rem; }
-      section { padding: 20px 16px; }
-      section h2 { font-size: 1.3rem; }
-    }
-  </style>
 </head>
 <body>
-  <button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">☰ Índice</button>
-  <button class="theme-toggle" aria-label="Cambiar tema">◐</button>
 
-  <nav class="sidebar" id="sidebar" aria-label="Índice">
-    <a class="brand" href="#top"><span class="logo">Py</span>Python para Java</a>
+  <nav aria-label="Índice">
+    <a href="#top">Python para Java</a>
     <ol>
-        <li><a href="#1-filosofía-y-diferencias-clave"><span class="num">1</span>Filosofía y diferencias clave</a></li>
-        <li><a href="#2-primer-programa-y-ejecución"><span class="num">2</span>Primer programa y ejecución</a></li>
-        <li><a href="#3-sintaxis-indentación-comentarios"><span class="num">3</span>Sintaxis: indentación, comentarios</a></li>
-        <li><a href="#4-variables-y-tipos"><span class="num">4</span>Variables y tipos</a></li>
-        <li><a href="#5-operadores"><span class="num">5</span>Operadores</a></li>
-        <li><a href="#6-strings"><span class="num">6</span>Strings</a></li>
-        <li><a href="#7-entrada-y-salida"><span class="num">7</span>Entrada y salida</a></li>
-        <li><a href="#8-condicionales"><span class="num">8</span>Condicionales</a></li>
-        <li><a href="#9-bucles"><span class="num">9</span>Bucles</a></li>
-        <li><a href="#10-colecciones-list-tuple-dict-set"><span class="num">10</span>Colecciones: list, tuple, dict, set</a></li>
-        <li><a href="#11-comprehensions"><span class="num">11</span>Comprehensions</a></li>
-        <li><a href="#12-funciones"><span class="num">12</span>Funciones</a></li>
-        <li><a href="#13-programación-orientada-a-objetos"><span class="num">13</span>Programación orientada a objetos</a></li>
-        <li><a href="#14-excepciones"><span class="num">14</span>Excepciones</a></li>
-        <li><a href="#15-módulos-paquetes-y-main"><span class="num">15</span>Módulos, paquetes y <code>main</code></a></li>
-        <li><a href="#16-archivos"><span class="num">16</span>Archivos</a></li>
-        <li><a href="#17-type-hints"><span class="num">17</span>Type hints</a></li>
-        <li><a href="#18-herramientas-pip-y-entornos-virtuales"><span class="num">18</span>Herramientas: pip y entornos virtuales</a></li>
-        <li><a href="#19-errores-típicos-de-un-programador-java"><span class="num">19</span>Errores típicos de un programador Java</a></li>
-        <li><a href="#20-ejercicios"><span class="num">20</span>Ejercicios</a></li>
-        <li><a href="#21-chuleta-java--python"><span class="num">21</span>Chuleta Java → Python</a></li>
+        <li><a href="#1-filosofía-y-diferencias-clave">Filosofía y diferencias clave</a></li>
+        <li><a href="#2-primer-programa-y-ejecución">Primer programa y ejecución</a></li>
+        <li><a href="#3-sintaxis-indentación-comentarios">Sintaxis: indentación, comentarios</a></li>
+        <li><a href="#4-variables-y-tipos">Variables y tipos</a></li>
+        <li><a href="#5-operadores">Operadores</a></li>
+        <li><a href="#6-strings">Strings</a></li>
+        <li><a href="#7-entrada-y-salida">Entrada y salida</a></li>
+        <li><a href="#8-condicionales">Condicionales</a></li>
+        <li><a href="#9-bucles">Bucles</a></li>
+        <li><a href="#10-colecciones-list-tuple-dict-set">Colecciones: list, tuple, dict, set</a></li>
+        <li><a href="#11-comprehensions">Comprehensions</a></li>
+        <li><a href="#12-funciones">Funciones</a></li>
+        <li><a href="#13-programación-orientada-a-objetos">Programación orientada a objetos</a></li>
+        <li><a href="#14-excepciones">Excepciones</a></li>
+        <li><a href="#15-módulos-paquetes-y-main">Módulos, paquetes y <code>main</code></a></li>
+        <li><a href="#16-archivos">Archivos</a></li>
+        <li><a href="#17-type-hints">Type hints</a></li>
+        <li><a href="#18-herramientas-pip-y-entornos-virtuales">Herramientas: pip y entornos virtuales</a></li>
+        <li><a href="#19-errores-típicos-de-un-programador-java">Errores típicos de un programador Java</a></li>
+        <li><a href="#20-ejercicios">Ejercicios</a></li>
+        <li><a href="#21-chuleta-java--python">Chuleta Java → Python</a></li>
     </ol>
   </nav>
 
   <main id="top">
-    <header class="hero">
+    <header>
       <h1>Fundamentos de Python para programadores Java</h1>
-      <div class="badges">
-        <span class="badge">Python 3.11+</span>
-        <span class="badge">Java → Python</span>
-        <span class="badge">UMSS</span>
-      </div>
+      <p>Python 3.11+ · Java → Python · UMSS</p>
     </header>
 
-<p class="lead">Guía pensada para quien ya domina Java. Cada tema compara <strong>Java vs Python</strong> para que aprendas por diferencias, no desde cero.</p>
-<aside class="note"><p>Versión usada: <strong>Python 3.11+</strong>. Ejecuta los ejemplos con <code>python3 archivo.py</code> o en el intérprete interactivo (<code>python3</code> en la terminal).</p></aside>
+<p>Guía pensada para quien ya domina Java. Cada tema compara <strong>Java vs Python</strong> para que aprendas por diferencias, no desde cero.</p>
+<aside><p>Versión usada: <strong>Python 3.11+</strong>. Ejecuta los ejemplos con <code>python3 archivo.py</code> o en el intérprete interactivo (<code>python3</code> en la terminal).</p></aside>
 <section id="1-filosofía-y-diferencias-clave">
-<h2><span class="num">1</span>Filosofía y diferencias clave</h2>
-<div class="table-wrap"><table><thead><tr><th>Aspecto</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>Tipado</td><td>Estático (se declara el tipo)</td><td>Dinámico (el tipo lo tiene el valor, no la variable)</td></tr><tr><td>Ejecución</td><td>Compilado a bytecode (<code>javac</code>) → JVM</td><td>Interpretado (en realidad compila a bytecode al vuelo, sin paso manual)</td></tr><tr><td>Bloques</td><td>Llaves <code>{ }</code></td><td><strong>Indentación</strong> (4 espacios)</td></tr><tr><td>Fin de sentencia</td><td><code>;</code> obligatorio</td><td>Salto de línea (sin <code>;</code>)</td></tr><tr><td>Todo en clases</td><td>Sí, obligatorio</td><td>No. Puedes escribir funciones y código suelto</td></tr><tr><td><code>main</code></td><td><code>public static void main(String[] args)</code></td><td>Opcional; el archivo se ejecuta de arriba a abajo</td></tr><tr><td>Nulo</td><td><code>null</code></td><td><code>None</code></td></tr><tr><td>Booleanos</td><td><code>true</code> / <code>false</code></td><td><code>True</code> / <code>False</code> (mayúscula)</td></tr><tr><td>Enteros</td><td><code>int</code>, <code>long</code> con límite</td><td><code>int</code> con precisión <strong>ilimitada</strong></td></tr></tbody></table></div>
+<h2>1. Filosofía y diferencias clave</h2>
+<table><thead><tr><th>Aspecto</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>Tipado</td><td>Estático (se declara el tipo)</td><td>Dinámico (el tipo lo tiene el valor, no la variable)</td></tr><tr><td>Ejecución</td><td>Compilado a bytecode (<code>javac</code>) → JVM</td><td>Interpretado (en realidad compila a bytecode al vuelo, sin paso manual)</td></tr><tr><td>Bloques</td><td>Llaves <code>{ }</code></td><td><strong>Indentación</strong> (4 espacios)</td></tr><tr><td>Fin de sentencia</td><td><code>;</code> obligatorio</td><td>Salto de línea (sin <code>;</code>)</td></tr><tr><td>Todo en clases</td><td>Sí, obligatorio</td><td>No. Puedes escribir funciones y código suelto</td></tr><tr><td><code>main</code></td><td><code>public static void main(String[] args)</code></td><td>Opcional; el archivo se ejecuta de arriba a abajo</td></tr><tr><td>Nulo</td><td><code>null</code></td><td><code>None</code></td></tr><tr><td>Booleanos</td><td><code>true</code> / <code>false</code></td><td><code>True</code> / <code>False</code> (mayúscula)</td></tr><tr><td>Enteros</td><td><code>int</code>, <code>long</code> con límite</td><td><code>int</code> con precisión <strong>ilimitada</strong></td></tr></tbody></table>
 <p>Filosofía de Python (escribe <code>import this</code> en el intérprete): <em>"Simple es mejor que complejo. La legibilidad cuenta."</em></p>
 </section>
 <section id="2-primer-programa-y-ejecución">
-<h2><span class="num">2</span>Primer programa y ejecución</h2>
+<h2>2. Primer programa y ejecución</h2>
 <p><strong>Java:</strong></p>
-<figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">public class Hola {
+<figure><figcaption>Java</figcaption><pre><code>public class Hola {
     public static void main(String[] args) {
         System.out.println(&quot;Hola mundo&quot;);
     }
 }</code></pre></figure>
 <p><strong>Python</strong> (<code>hola.py</code>):</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">print(&quot;Hola mundo&quot;)</code></pre></figure>
+<figure><figcaption>Python</figcaption><pre><code>print(&quot;Hola mundo&quot;)</code></pre></figure>
 <p>Ejecutar:</p>
-<figure class="code code-bash"><figcaption>Terminal</figcaption><pre><code class="language-bash">python3 hola.py</code></pre></figure>
+<figure><figcaption>Terminal</figcaption><pre><code>python3 hola.py</code></pre></figure>
 <p>Modo interactivo (REPL), ideal para probar cosas rápido:</p>
-<figure class="code code-bash"><figcaption>Terminal</figcaption><pre><code class="language-bash">$ python3
+<figure><figcaption>Terminal</figcaption><pre><code>$ python3
 &gt;&gt;&gt; 2 + 3
 5
 &gt;&gt;&gt; exit()</code></pre></figure>
 </section>
 <section id="3-sintaxis-indentación-comentarios">
-<h2><span class="num">3</span>Sintaxis: indentación, comentarios</h2>
+<h2>3. Sintaxis: indentación, comentarios</h2>
 <p>La indentación <strong>no es estética, es sintaxis</strong>. Lo que en Java va entre <code>{ }</code>, en Python va después de <code>:</code> e indentado.</p>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">// Java
+<figure><figcaption>Java</figcaption><pre><code>// Java
 if (x &gt; 0) {
     System.out.println(&quot;positivo&quot;);
-}</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python"># Python
+}</code></pre></figure><figure><figcaption>Python</figcaption><pre><code># Python
 if x &gt; 0:
-    print(&quot;positivo&quot;)</code></pre></figure></div>
+    print(&quot;positivo&quot;)</code></pre></figure>
 <p>Reglas:</p>
 <ul><li>Usa <strong>4 espacios</strong> (no mezcles tabs y espacios → <code>IndentationError</code>).</li><li>Todo bloque empieza con <code>:</code> (<code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>class</code>, <code>try</code>...).</li><li>Un bloque vacío necesita <code>pass</code> (equivale a <code>{}</code> vacío):</li></ul>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def por_implementar():
+<figure><figcaption>Python</figcaption><pre><code>def por_implementar():
     pass</code></pre></figure>
 <p>Comentarios:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python"># comentario de una línea
+<figure><figcaption>Python</figcaption><pre><code># comentario de una línea
 
 &quot;&quot;&quot;
 String de varias líneas.
@@ -373,75 +88,75 @@ Se usa como comentario largo o como documentación (docstring).
 &quot;&quot;&quot;</code></pre></figure>
 </section>
 <section id="4-variables-y-tipos">
-<h2><span class="num">4</span>Variables y tipos</h2>
+<h2>4. Variables y tipos</h2>
 <p>No se declara el tipo. La variable es una <strong>etiqueta</strong> que apunta a un objeto.</p>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">int edad = 20;
+<figure><figcaption>Java</figcaption><pre><code>int edad = 20;
 double nota = 85.5;
 String nombre = &quot;Ana&quot;;
-boolean aprobado = true;</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">edad = 20
+boolean aprobado = true;</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>edad = 20
 nota = 85.5
 nombre = &quot;Ana&quot;
-aprobado = True</code></pre></figure></div>
+aprobado = True</code></pre></figure>
 <p>Una variable puede cambiar de tipo (posible, pero no recomendable):</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">x = 10
+<figure><figcaption>Python</figcaption><pre><code>x = 10
 x = &quot;ahora soy texto&quot;   # válido en Python</code></pre></figure>
 <h3 id="tipos-básicos">Tipos básicos</h3>
-<div class="table-wrap"><table><thead><tr><th>Python</th><th>Equivalente Java</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>int</code>/<code>long</code>/<code>BigInteger</code></td><td><code>42</code>, <code>10**100</code></td></tr><tr><td><code>float</code></td><td><code>double</code></td><td><code>3.14</code></td></tr><tr><td><code>bool</code></td><td><code>boolean</code></td><td><code>True</code>, <code>False</code></td></tr><tr><td><code>str</code></td><td><code>String</code></td><td><code>"hola"</code>, <code>'hola'</code></td></tr><tr><td><code>None</code></td><td><code>null</code></td><td><code>None</code></td></tr></tbody></table></div>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">print(type(42))       # &lt;class &#x27;int&#x27;&gt;
+<table><thead><tr><th>Python</th><th>Equivalente Java</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>int</code>/<code>long</code>/<code>BigInteger</code></td><td><code>42</code>, <code>10**100</code></td></tr><tr><td><code>float</code></td><td><code>double</code></td><td><code>3.14</code></td></tr><tr><td><code>bool</code></td><td><code>boolean</code></td><td><code>True</code>, <code>False</code></td></tr><tr><td><code>str</code></td><td><code>String</code></td><td><code>"hola"</code>, <code>'hola'</code></td></tr><tr><td><code>None</code></td><td><code>null</code></td><td><code>None</code></td></tr></tbody></table>
+<figure><figcaption>Python</figcaption><pre><code>print(type(42))       # &lt;class &#x27;int&#x27;&gt;
 print(type(3.14))     # &lt;class &#x27;float&#x27;&gt;
 print(type(&quot;hola&quot;))   # &lt;class &#x27;str&#x27;&gt;</code></pre></figure>
 <h3 id="conversión-de-tipos-casting">Conversión de tipos (casting)</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">int(&quot;42&quot;)       # 42        (Java: Integer.parseInt(&quot;42&quot;))
+<figure><figcaption>Python</figcaption><pre><code>int(&quot;42&quot;)       # 42        (Java: Integer.parseInt(&quot;42&quot;))
 float(&quot;3.5&quot;)    # 3.5       (Java: Double.parseDouble)
 str(42)         # &quot;42&quot;      (Java: String.valueOf(42))
 int(3.9)        # 3         (trunca)
 bool(0)         # False</code></pre></figure>
 <h3 id="asignación-múltiple">Asignación múltiple</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">a, b, c = 1, 2, 3
+<figure><figcaption>Python</figcaption><pre><code>a, b, c = 1, 2, 3
 a, b = b, a          # intercambio sin variable temporal
 x = y = 0</code></pre></figure>
 <h3 id="constantes">Constantes</h3>
 <p>No existe <code>final</code>. Por convención se escriben en MAYÚSCULAS y nadie las modifica:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">PI = 3.1416
+<figure><figcaption>Python</figcaption><pre><code>PI = 3.1416
 MAX_ALUMNOS = 40</code></pre></figure>
 <h3 id="naming">Naming</h3>
-<div class="table-wrap"><table><thead><tr><th>Java</th><th>Python (PEP 8)</th></tr></thead><tbody><tr><td><code>miVariable</code> (camelCase)</td><td><code>mi_variable</code> (snake_case)</td></tr><tr><td><code>calcularPromedio()</code></td><td><code>calcular_promedio()</code></td></tr><tr><td><code>MiClase</code></td><td><code>MiClase</code> (igual)</td></tr><tr><td><code>MAX_VALOR</code></td><td><code>MAX_VALOR</code> (igual)</td></tr></tbody></table></div>
+<table><thead><tr><th>Java</th><th>Python (PEP 8)</th></tr></thead><tbody><tr><td><code>miVariable</code> (camelCase)</td><td><code>mi_variable</code> (snake_case)</td></tr><tr><td><code>calcularPromedio()</code></td><td><code>calcular_promedio()</code></td></tr><tr><td><code>MiClase</code></td><td><code>MiClase</code> (igual)</td></tr><tr><td><code>MAX_VALOR</code></td><td><code>MAX_VALOR</code> (igual)</td></tr></tbody></table>
 </section>
 <section id="5-operadores">
-<h2><span class="num">5</span>Operadores</h2>
+<h2>5. Operadores</h2>
 <h3 id="aritméticos">Aritméticos</h3>
-<div class="table-wrap"><table><thead><tr><th>Operación</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>Suma, resta, mult.</td><td><code>+ - *</code></td><td><code>+ - *</code></td></tr><tr><td>División</td><td><code>7 / 2</code> → <code>3</code> (entre ints)</td><td><code>7 / 2</code> → <code>3.5</code> (<strong>siempre float</strong>)</td></tr><tr><td>División entera</td><td><code>7 / 2</code></td><td><code>7 // 2</code> → <code>3</code></td></tr><tr><td>Módulo</td><td><code>%</code></td><td><code>%</code></td></tr><tr><td>Potencia</td><td><code>Math.pow(2, 10)</code></td><td><code>2 ** 10</code></td></tr><tr><td>Incremento</td><td><code>i++</code></td><td><code>i += 1</code> (<strong>no existe <code>++</code></strong>)</td></tr></tbody></table></div>
-<aside class="note"><p>Cuidado: <code>-7 // 2</code> es <code>-4</code> en Python (redondea hacia abajo), en Java <code>-7 / 2</code> es <code>-3</code>.</p></aside>
+<table><thead><tr><th>Operación</th><th>Java</th><th>Python</th></tr></thead><tbody><tr><td>Suma, resta, mult.</td><td><code>+ - *</code></td><td><code>+ - *</code></td></tr><tr><td>División</td><td><code>7 / 2</code> → <code>3</code> (entre ints)</td><td><code>7 / 2</code> → <code>3.5</code> (<strong>siempre float</strong>)</td></tr><tr><td>División entera</td><td><code>7 / 2</code></td><td><code>7 // 2</code> → <code>3</code></td></tr><tr><td>Módulo</td><td><code>%</code></td><td><code>%</code></td></tr><tr><td>Potencia</td><td><code>Math.pow(2, 10)</code></td><td><code>2 ** 10</code></td></tr><tr><td>Incremento</td><td><code>i++</code></td><td><code>i += 1</code> (<strong>no existe <code>++</code></strong>)</td></tr></tbody></table>
+<aside><p>Cuidado: <code>-7 // 2</code> es <code>-4</code> en Python (redondea hacia abajo), en Java <code>-7 / 2</code> es <code>-3</code>.</p></aside>
 <h3 id="comparación">Comparación</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">==  !=  &lt;  &gt;  &lt;=  &gt;=</code></pre></figure>
+<figure><figcaption>Python</figcaption><pre><code>==  !=  &lt;  &gt;  &lt;=  &gt;=</code></pre></figure>
 <p>Python permite encadenar:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">if 0 &lt;= nota &lt;= 100:     # Java: nota &gt;= 0 &amp;&amp; nota &lt;= 100
+<figure><figcaption>Python</figcaption><pre><code>if 0 &lt;= nota &lt;= 100:     # Java: nota &gt;= 0 &amp;&amp; nota &lt;= 100
     print(&quot;válida&quot;)</code></pre></figure>
 <h3 id="lógicos--con-palabras">Lógicos — con palabras</h3>
-<div class="table-wrap"><table><thead><tr><th>Java</th><th>Python</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td><code>and</code></td></tr><tr><td><code>||</code></td><td><code>or</code></td></tr><tr><td><code>!</code></td><td><code>not</code></td></tr></tbody></table></div>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">if edad &gt;= 18 and not suspendido:
+<table><thead><tr><th>Java</th><th>Python</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td><code>and</code></td></tr><tr><td><code>||</code></td><td><code>or</code></td></tr><tr><td><code>!</code></td><td><code>not</code></td></tr></tbody></table>
+<figure><figcaption>Python</figcaption><pre><code>if edad &gt;= 18 and not suspendido:
     print(&quot;puede votar&quot;)</code></pre></figure>
 <h3 id="-vs-is"><code>==</code> vs <code>is</code></h3>
 <ul><li><code>==</code> compara <strong>valor</strong> (como <code>.equals()</code> en Java).</li><li><code>is</code> compara <strong>identidad</strong> (como <code>==</code> entre objetos en Java).</li></ul>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">a = [1, 2]
+<figure><figcaption>Python</figcaption><pre><code>a = [1, 2]
 b = [1, 2]
 a == b    # True  (mismo contenido)
 a is b    # False (objetos distintos)
 
 x is None   # forma correcta de comparar con None</code></pre></figure>
-<aside class="note"><p>En Python <code>"hola" == "hola"</code> compara contenido. No necesitas <code>.equals()</code>.</p></aside>
+<aside><p>En Python <code>"hola" == "hola"</code> compara contenido. No necesitas <code>.equals()</code>.</p></aside>
 <h3 id="operador-ternario">Operador ternario</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">String estado = nota &gt;= 51 ? &quot;aprobado&quot; : &quot;reprobado&quot;;</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">estado = &quot;aprobado&quot; if nota &gt;= 51 else &quot;reprobado&quot;</code></pre></figure></div>
+<figure><figcaption>Java</figcaption><pre><code>String estado = nota &gt;= 51 ? &quot;aprobado&quot; : &quot;reprobado&quot;;</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>estado = &quot;aprobado&quot; if nota &gt;= 51 else &quot;reprobado&quot;</code></pre></figure>
 <h3 id="valores-falsy">Valores "falsy"</h3>
 <p>En un <code>if</code>, estos valores cuentan como <code>False</code>: <code>False</code>, <code>None</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>()</code>, <code>set()</code>.</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">lista = []
+<figure><figcaption>Python</figcaption><pre><code>lista = []
 if not lista:
     print(&quot;lista vacía&quot;)    # Java: if (lista.isEmpty())</code></pre></figure>
 </section>
 <section id="6-strings">
-<h2><span class="num">6</span>Strings</h2>
+<h2>6. Strings</h2>
 <p>Comillas simples o dobles, da igual. Los strings son <strong>inmutables</strong> (como en Java).</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">s = &quot;Python&quot;
+<figure><figcaption>Python</figcaption><pre><code>s = &quot;Python&quot;
 len(s)            # 6        (Java: s.length())
 s[0]              # &#x27;P&#x27;      (Java: s.charAt(0))
 s[-1]             # &#x27;n&#x27;      índice negativo = desde el final
@@ -457,7 +172,7 @@ s * 3                 # &#x27;PythonPythonPython&#x27;</code></pre></figure>
 <p>No existe tipo <code>char</code>: un carácter es un <code>str</code> de longitud 1.</p>
 <h3 id="slicing-rebanadas--muy-usado">Slicing (rebanadas) — muy usado</h3>
 <p>Sintaxis: <code>s[inicio:fin:paso]</code> (fin <strong>no incluido</strong>, como <code>substring</code>).</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">s = &quot;Programacion&quot;
+<figure><figcaption>Python</figcaption><pre><code>s = &quot;Programacion&quot;
 s[0:4]     # &#x27;Prog&#x27;     (Java: s.substring(0, 4))
 s[4:]      # &#x27;ramacion&#x27; (desde 4 hasta el final)
 s[:4]      # &#x27;Prog&#x27;
@@ -465,56 +180,56 @@ s[-3:]     # &#x27;ion&#x27;      (últimos 3)
 s[::2]     # &#x27;Pormco&#x27;   (de 2 en 2)
 s[::-1]    # &#x27;noicamargorP&#x27; (invertido)</code></pre></figure>
 <h3 id="f-strings-formateo--lo-que-más-usarás">f-strings (formateo) — lo que más usarás</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">System.out.println(&quot;Hola &quot; + nombre + &quot;, tienes &quot; + edad + &quot; años&quot;);
-System.out.printf(&quot;Promedio: %.2f%n&quot;, promedio);</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">print(f&quot;Hola {nombre}, tienes {edad} años&quot;)
+<figure><figcaption>Java</figcaption><pre><code>System.out.println(&quot;Hola &quot; + nombre + &quot;, tienes &quot; + edad + &quot; años&quot;);
+System.out.printf(&quot;Promedio: %.2f%n&quot;, promedio);</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>print(f&quot;Hola {nombre}, tienes {edad} años&quot;)
 print(f&quot;Promedio: {promedio:.2f}&quot;)
-print(f&quot;{2 + 3 = }&quot;)        # &#x27;2 + 3 = 5&#x27; (útil para depurar)</code></pre></figure></div>
-<aside class="note"><p>En Python no puedes hacer <code>"edad: " + 20</code> → <code>TypeError</code>. Usa <code>f"edad: {20}"</code> o <code>"edad: " + str(20)</code>.</p></aside>
+print(f&quot;{2 + 3 = }&quot;)        # &#x27;2 + 3 = 5&#x27; (útil para depurar)</code></pre></figure>
+<aside><p>En Python no puedes hacer <code>"edad: " + 20</code> → <code>TypeError</code>. Usa <code>f"edad: {20}"</code> o <code>"edad: " + str(20)</code>.</p></aside>
 <h3 id="strings-multilínea">Strings multilínea</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">texto = &quot;&quot;&quot;Línea 1
+<figure><figcaption>Python</figcaption><pre><code>texto = &quot;&quot;&quot;Línea 1
 Línea 2
 Línea 3&quot;&quot;&quot;</code></pre></figure>
 </section>
 <section id="7-entrada-y-salida">
-<h2><span class="num">7</span>Entrada y salida</h2>
+<h2>7. Entrada y salida</h2>
 <h3 id="salida">Salida</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">print(&quot;Hola&quot;)
+<figure><figcaption>Python</figcaption><pre><code>print(&quot;Hola&quot;)
 print(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)            # a b c   (separa con espacio)
 print(&quot;a&quot;, &quot;b&quot;, sep=&quot;-&quot;)        # a-b
 print(&quot;sin salto&quot;, end=&quot;&quot;)      # como System.out.print</code></pre></figure>
 <h3 id="entrada">Entrada</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">Scanner sc = new Scanner(System.in);
+<figure><figcaption>Java</figcaption><pre><code>Scanner sc = new Scanner(System.in);
 int n = sc.nextInt();
-String linea = sc.nextLine();</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">linea = input(&quot;Escribe tu nombre: &quot;)   # SIEMPRE devuelve str
-n = int(input(&quot;Número: &quot;))             # hay que convertir</code></pre></figure></div>
+String linea = sc.nextLine();</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>linea = input(&quot;Escribe tu nombre: &quot;)   # SIEMPRE devuelve str
+n = int(input(&quot;Número: &quot;))             # hay que convertir</code></pre></figure>
 <p>Leer varios números en una línea (típico en competencias / ejercicios):</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python"># entrada: 3 5 8
+<figure><figcaption>Python</figcaption><pre><code># entrada: 3 5 8
 a, b, c = map(int, input().split())
 
 # entrada: lista de números
 numeros = list(map(int, input().split()))</code></pre></figure>
 </section>
 <section id="8-condicionales">
-<h2><span class="num">8</span>Condicionales</h2>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">if (nota &gt;= 90) {
+<h2>8. Condicionales</h2>
+<figure><figcaption>Java</figcaption><pre><code>if (nota &gt;= 90) {
     System.out.println(&quot;Excelente&quot;);
 } else if (nota &gt;= 51) {
     System.out.println(&quot;Aprobado&quot;);
 } else {
     System.out.println(&quot;Reprobado&quot;);
-}</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">if nota &gt;= 90:
+}</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>if nota &gt;= 90:
     print(&quot;Excelente&quot;)
 elif nota &gt;= 51:          # elif, no &quot;else if&quot;
     print(&quot;Aprobado&quot;)
 else:
-    print(&quot;Reprobado&quot;)</code></pre></figure></div>
+    print(&quot;Reprobado&quot;)</code></pre></figure>
 <p>Sin paréntesis alrededor de la condición (se permiten, pero no se usan).</p>
 <h3 id="match-equivalente-a-switch-python-310"><code>match</code> (equivalente a <code>switch</code>, Python 3.10+)</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">switch (dia) {
+<figure><figcaption>Java</figcaption><pre><code>switch (dia) {
     case 1: nombre = &quot;Lunes&quot;; break;
     case 2: nombre = &quot;Martes&quot;; break;
     default: nombre = &quot;Otro&quot;;
-}</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">match dia:
+}</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>match dia:
     case 1:
         nombre = &quot;Lunes&quot;
     case 2:
@@ -522,45 +237,45 @@ else:
     case 6 | 7:
         nombre = &quot;Fin de semana&quot;
     case _:              # default
-        nombre = &quot;Otro&quot;</code></pre></figure></div>
+        nombre = &quot;Otro&quot;</code></pre></figure>
 <p>No hay <code>break</code>: no existe "fall-through".</p>
 </section>
 <section id="9-bucles">
-<h2><span class="num">9</span>Bucles</h2>
+<h2>9. Bucles</h2>
 <h3 id="for--recorre-elementos-como-el-for-each-de-java"><code>for</code> — recorre elementos (como el for-each de Java)</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">for (int i = 0; i &lt; 5; i++) { ... }
-for (String s : lista) { ... }</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">for i in range(5):        # 0, 1, 2, 3, 4
+<figure><figcaption>Java</figcaption><pre><code>for (int i = 0; i &lt; 5; i++) { ... }
+for (String s : lista) { ... }</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>for i in range(5):        # 0, 1, 2, 3, 4
     print(i)
 
 for s in lista:
-    print(s)</code></pre></figure></div>
+    print(s)</code></pre></figure>
 <p><code>range(inicio, fin, paso)</code> — el fin <strong>no se incluye</strong>:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">range(5)          # 0..4
+<figure><figcaption>Python</figcaption><pre><code>range(5)          # 0..4
 range(2, 6)       # 2, 3, 4, 5
 range(10, 0, -2)  # 10, 8, 6, 4, 2</code></pre></figure>
 <p>Índice y valor a la vez con <code>enumerate</code>:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">nombres = [&quot;Ana&quot;, &quot;Luis&quot;, &quot;Eva&quot;]
+<figure><figcaption>Python</figcaption><pre><code>nombres = [&quot;Ana&quot;, &quot;Luis&quot;, &quot;Eva&quot;]
 for i, nombre in enumerate(nombres):
     print(i, nombre)</code></pre></figure>
 <p>Recorrer dos listas en paralelo con <code>zip</code>:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">nombres = [&quot;Ana&quot;, &quot;Luis&quot;]
+<figure><figcaption>Python</figcaption><pre><code>nombres = [&quot;Ana&quot;, &quot;Luis&quot;]
 notas = [80, 65]
 for nombre, nota in zip(nombres, notas):
     print(f&quot;{nombre}: {nota}&quot;)</code></pre></figure>
 <h3 id="while"><code>while</code></h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">i = 0
+<figure><figcaption>Python</figcaption><pre><code>i = 0
 while i &lt; 5:
     print(i)
     i += 1</code></pre></figure>
 <p>No existe <code>do-while</code>. Se simula así:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">while True:
+<figure><figcaption>Python</figcaption><pre><code>while True:
     n = int(input(&quot;Número positivo: &quot;))
     if n &gt; 0:
         break</code></pre></figure>
 <p><code>break</code> y <code>continue</code> funcionan igual que en Java.</p>
 <h3 id="else-en-bucles-no-existe-en-java"><code>else</code> en bucles (no existe en Java)</h3>
 <p>Se ejecuta si el bucle terminó <strong>sin</strong> <code>break</code>:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">for n in numeros:
+<figure><figcaption>Python</figcaption><pre><code>for n in numeros:
     if n &lt; 0:
         print(&quot;hay negativo&quot;)
         break
@@ -568,14 +283,14 @@ else:
     print(&quot;todos son no negativos&quot;)</code></pre></figure>
 </section>
 <section id="10-colecciones-list-tuple-dict-set">
-<h2><span class="num">10</span>Colecciones: list, tuple, dict, set</h2>
-<div class="table-wrap"><table><thead><tr><th>Python</th><th>Equivalente Java</th><th>Mutable</th><th>Ordenado</th><th>Duplicados</th></tr></thead><tbody><tr><td><code>list</code> <code>[1, 2]</code></td><td><code>ArrayList</code></td><td>Sí</td><td>Sí</td><td>Sí</td></tr><tr><td><code>tuple</code> <code>(1, 2)</code></td><td>(record / array inmutable)</td><td>No</td><td>Sí</td><td>Sí</td></tr><tr><td><code>dict</code> <code>{"a": 1}</code></td><td><code>HashMap</code> (mantiene orden de inserción)</td><td>Sí</td><td>Sí</td><td>Claves únicas</td></tr><tr><td><code>set</code> <code>{1, 2}</code></td><td><code>HashSet</code></td><td>Sí</td><td>No</td><td>No</td></tr></tbody></table></div>
+<h2>10. Colecciones: list, tuple, dict, set</h2>
+<table><thead><tr><th>Python</th><th>Equivalente Java</th><th>Mutable</th><th>Ordenado</th><th>Duplicados</th></tr></thead><tbody><tr><td><code>list</code> <code>[1, 2]</code></td><td><code>ArrayList</code></td><td>Sí</td><td>Sí</td><td>Sí</td></tr><tr><td><code>tuple</code> <code>(1, 2)</code></td><td>(record / array inmutable)</td><td>No</td><td>Sí</td><td>Sí</td></tr><tr><td><code>dict</code> <code>{"a": 1}</code></td><td><code>HashMap</code> (mantiene orden de inserción)</td><td>Sí</td><td>Sí</td><td>Claves únicas</td></tr><tr><td><code>set</code> <code>{1, 2}</code></td><td><code>HashSet</code></td><td>Sí</td><td>No</td><td>No</td></tr></tbody></table>
 <p>Las colecciones pueden mezclar tipos: <code>[1, "dos", 3.0, True]</code>.</p>
 <h3 id="list-lista">list (lista)</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">List&lt;Integer&gt; nums = new ArrayList&lt;&gt;();
+<figure><figcaption>Java</figcaption><pre><code>List&lt;Integer&gt; nums = new ArrayList&lt;&gt;();
 nums.add(5);
 nums.get(0);
-nums.size();</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">nums = []                 # o list()
+nums.size();</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>nums = []                 # o list()
 nums = [5, 3, 8]
 nums.append(1)            # añadir al final     (add)
 nums.insert(0, 10)        # insertar en índice  (add(i, x))
@@ -592,13 +307,13 @@ sorted(nums)              # devuelve una NUEVA lista ordenada
 nums.reverse()
 nums + [4, 5]             # concatenar
 [0] * 5                   # [0, 0, 0, 0, 0]
-nums[1:3]                 # slicing, igual que en strings</code></pre></figure></div>
+nums[1:3]                 # slicing, igual que en strings</code></pre></figure>
 <p>Funciones útiles:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">sum(nums)    max(nums)    min(nums)
+<figure><figcaption>Python</figcaption><pre><code>sum(nums)    max(nums)    min(nums)
 sorted(nums, reverse=True)
 sorted(nombres, key=len)        # ordenar por longitud</code></pre></figure>
 <p>Matrices (listas de listas):</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">matriz = [[1, 2, 3],
+<figure><figcaption>Python</figcaption><pre><code>matriz = [[1, 2, 3],
           [4, 5, 6]]
 matriz[1][2]      # 6
 
@@ -607,15 +322,15 @@ m = [[0] * 4 for _ in range(3)]
 # INCORRECTO: [[0]*4]*3  → las 3 filas son el MISMO objeto</code></pre></figure>
 <h3 id="tuple-tupla">tuple (tupla)</h3>
 <p>Como una lista pero inmutable. Se usa para agrupar datos fijos y devolver varios valores.</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">punto = (3, 4)
+<figure><figcaption>Python</figcaption><pre><code>punto = (3, 4)
 x, y = punto          # desempaquetado
 punto[0]              # 3
 # punto[0] = 5        # TypeError: inmutable</code></pre></figure>
 <h3 id="dict-diccionario">dict (diccionario)</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">Map&lt;String, Integer&gt; notas = new HashMap&lt;&gt;();
+<figure><figcaption>Java</figcaption><pre><code>Map&lt;String, Integer&gt; notas = new HashMap&lt;&gt;();
 notas.put(&quot;Ana&quot;, 90);
 notas.get(&quot;Ana&quot;);
-notas.containsKey(&quot;Ana&quot;);</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">notas = {&quot;Ana&quot;: 90, &quot;Luis&quot;: 75}
+notas.containsKey(&quot;Ana&quot;);</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>notas = {&quot;Ana&quot;: 90, &quot;Luis&quot;: 75}
 notas[&quot;Eva&quot;] = 88             # put
 notas[&quot;Ana&quot;]                  # get → KeyError si no existe
 notas.get(&quot;Pepe&quot;)             # None si no existe
@@ -630,9 +345,9 @@ for clave in notas:                     # recorre claves
 for clave, valor in notas.items():      # entrySet
     print(clave, valor)
 
-notas.keys()     notas.values()</code></pre></figure></div>
+notas.keys()     notas.values()</code></pre></figure>
 <p>Contar ocurrencias (patrón muy común):</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">palabras = [&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;a&quot;]
+<figure><figcaption>Python</figcaption><pre><code>palabras = [&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;a&quot;]
 conteo = {}
 for p in palabras:
     conteo[p] = conteo.get(p, 0) + 1
@@ -642,7 +357,7 @@ for p in palabras:
 from collections import Counter
 Counter(palabras)   # Counter({&#x27;a&#x27;: 3, &#x27;b&#x27;: 1, &#x27;c&#x27;: 1})</code></pre></figure>
 <h3 id="set-conjunto">set (conjunto)</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">s = {1, 2, 3}
+<figure><figcaption>Python</figcaption><pre><code>s = {1, 2, 3}
 vacio = set()         # OJO: {} es un dict vacío, no un set
 s.add(4)
 s.remove(1)
@@ -657,44 +372,44 @@ a - b     # diferencia    {1}
 list(set([1, 1, 2, 2]))   # quitar duplicados → [1, 2]</code></pre></figure>
 </section>
 <section id="11-comprehensions">
-<h2><span class="num">11</span>Comprehensions</h2>
+<h2>11. Comprehensions</h2>
 <p>Forma compacta de construir colecciones. Reemplaza muchos bucles y los <code>stream().map().filter()</code> de Java.</p>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">List&lt;Integer&gt; cuadrados = nums.stream()
+<figure><figcaption>Java</figcaption><pre><code>List&lt;Integer&gt; cuadrados = nums.stream()
     .filter(n -&gt; n % 2 == 0)
     .map(n -&gt; n * n)
-    .collect(Collectors.toList());</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">cuadrados = [n * n for n in nums if n % 2 == 0]</code></pre></figure></div>
+    .collect(Collectors.toList());</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>cuadrados = [n * n for n in nums if n % 2 == 0]</code></pre></figure>
 <p>Estructura: <code>[expresión for elemento in iterable if condición]</code></p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">[x * 2 for x in range(5)]               # [0, 2, 4, 6, 8]
+<figure><figcaption>Python</figcaption><pre><code>[x * 2 for x in range(5)]               # [0, 2, 4, 6, 8]
 [c.upper() for c in &quot;abc&quot;]              # [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]
 {x: x ** 2 for x in range(4)}           # dict: {0: 0, 1: 1, 2: 4, 3: 9}
 {len(p) for p in [&quot;ab&quot;, &quot;cd&quot;, &quot;efg&quot;]}   # set: {2, 3}</code></pre></figure>
 </section>
 <section id="12-funciones">
-<h2><span class="num">12</span>Funciones</h2>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">public static int sumar(int a, int b) {
+<h2>12. Funciones</h2>
+<figure><figcaption>Java</figcaption><pre><code>public static int sumar(int a, int b) {
     return a + b;
-}</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def sumar(a, b):
-    return a + b</code></pre></figure></div>
+}</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>def sumar(a, b):
+    return a + b</code></pre></figure>
 <p>Sin tipo de retorno ni modificadores. Si no hay <code>return</code>, devuelve <code>None</code>.</p>
 <h3 id="parámetros-por-defecto-reemplaza-la-sobrecarga">Parámetros por defecto (reemplaza la sobrecarga)</h3>
 <p>Python <strong>no tiene sobrecarga de métodos</strong>. Se usan valores por defecto:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def saludar(nombre, saludo=&quot;Hola&quot;):
+<figure><figcaption>Python</figcaption><pre><code>def saludar(nombre, saludo=&quot;Hola&quot;):
     return f&quot;{saludo}, {nombre}&quot;
 
 saludar(&quot;Ana&quot;)               # &#x27;Hola, Ana&#x27;
 saludar(&quot;Ana&quot;, &quot;Buenos días&quot;)</code></pre></figure>
 <h3 id="argumentos-por-nombre">Argumentos por nombre</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def crear_usuario(nombre, edad, activo=True):
+<figure><figcaption>Python</figcaption><pre><code>def crear_usuario(nombre, edad, activo=True):
     ...
 
 crear_usuario(edad=20, nombre=&quot;Luis&quot;)   # el orden no importa</code></pre></figure>
 <h3 id="devolver-varios-valores">Devolver varios valores</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def min_max(lista):
+<figure><figcaption>Python</figcaption><pre><code>def min_max(lista):
     return min(lista), max(lista)     # devuelve una tupla
 
 menor, mayor = min_max([4, 1, 9])</code></pre></figure>
 <h3 id="número-variable-de-argumentos">Número variable de argumentos</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def sumar_todo(*numeros):        # como int... numeros en Java
+<figure><figcaption>Python</figcaption><pre><code>def sumar_todo(*numeros):        # como int... numeros en Java
     return sum(numeros)
 
 sumar_todo(1, 2, 3, 4)   # 10
@@ -704,20 +419,20 @@ def info(**datos):               # argumentos por nombre → dict
 
 info(nombre=&quot;Ana&quot;, edad=20)      # {&#x27;nombre&#x27;: &#x27;Ana&#x27;, &#x27;edad&#x27;: 20}</code></pre></figure>
 <h3 id="lambdas">Lambdas</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">Comparator&lt;String&gt; c = (a, b) -&gt; a.length() - b.length();</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">cuadrado = lambda x: x * x
+<figure><figcaption>Java</figcaption><pre><code>Comparator&lt;String&gt; c = (a, b) -&gt; a.length() - b.length();</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>cuadrado = lambda x: x * x
 cuadrado(4)   # 16
 
 alumnos = [(&quot;Ana&quot;, 90), (&quot;Luis&quot;, 75), (&quot;Eva&quot;, 88)]
-alumnos.sort(key=lambda a: a[1])         # ordenar por nota</code></pre></figure></div>
+alumnos.sort(key=lambda a: a[1])         # ordenar por nota</code></pre></figure>
 <h3 id="las-funciones-son-objetos">Las funciones son objetos</h3>
 <p>Se pueden pasar como argumento, guardar en variables, etc.:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def aplicar(f, valor):
+<figure><figcaption>Python</figcaption><pre><code>def aplicar(f, valor):
     return f(valor)
 
 aplicar(len, &quot;hola&quot;)       # 4
 aplicar(str.upper, &quot;hola&quot;) # &#x27;HOLA&#x27;</code></pre></figure>
 <h3 id="-trampa-valor-por-defecto-mutable">⚠️ Trampa: valor por defecto mutable</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python"># MAL: la lista se crea UNA vez y se comparte entre llamadas
+<figure><figcaption>Python</figcaption><pre><code># MAL: la lista se crea UNA vez y se comparte entre llamadas
 def agregar(x, lista=[]):
     lista.append(x)
     return lista
@@ -729,16 +444,16 @@ def agregar(x, lista=None):
     lista.append(x)
     return lista</code></pre></figure>
 <h3 id="alcance-scope">Alcance (scope)</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">contador = 0
+<figure><figcaption>Python</figcaption><pre><code>contador = 0
 
 def incrementar():
     global contador     # necesario para MODIFICAR una variable global
     contador += 1</code></pre></figure>
 </section>
 <section id="13-programación-orientada-a-objetos">
-<h2><span class="num">13</span>Programación orientada a objetos</h2>
+<h2>13. Programación orientada a objetos</h2>
 <h3 id="clase-básica">Clase básica</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">public class Estudiante {
+<figure><figcaption>Java</figcaption><pre><code>public class Estudiante {
     private String nombre;
     private int edad;
 
@@ -752,7 +467,7 @@ def incrementar():
     }
 }
 
-Estudiante e = new Estudiante(&quot;Ana&quot;, 20);</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">class Estudiante:
+Estudiante e = new Estudiante(&quot;Ana&quot;, 20);</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>class Estudiante:
     def __init__(self, nombre, edad):     # constructor
         self.nombre = nombre              # atributos se crean aquí
         self.edad = edad
@@ -763,14 +478,14 @@ Estudiante e = new Estudiante(&quot;Ana&quot;, 20);</code></pre></figure><figure
 
 e = Estudiante(&quot;Ana&quot;, 20)     # sin &quot;new&quot;
 print(e.saludar())
-print(e.nombre)</code></pre></figure></div>
+print(e.nombre)</code></pre></figure>
 <p>Claves:</p>
 <ul><li><code>__init__</code> es el constructor.</li><li><code>self</code> = <code>this</code>, pero <strong>debe ser el primer parámetro explícito</strong> de cada método.</li><li>Siempre se accede a atributos con <code>self.atributo</code> (no es implícito como en Java).</li><li>No se declaran los atributos fuera del constructor.</li></ul>
 <h3 id="encapsulamiento-no-hay-private-real">Encapsulamiento (no hay <code>private</code> real)</h3>
 <p>Convenciones:</p>
 <ul><li><code>nombre</code> → público.</li><li><code>_nombre</code> → "protegido/privado por convención" (no lo toques desde fuera).</li><li><code>__nombre</code> → name mangling (se renombra internamente; más difícil de acceder).</li></ul>
 <p>Getters/setters al estilo Python con <code>@property</code>:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">class Cuenta:
+<figure><figcaption>Python</figcaption><pre><code>class Cuenta:
     def __init__(self, saldo):
         self._saldo = saldo
 
@@ -789,7 +504,7 @@ c = Cuenta(100)
 print(c.saldo)      # se usa como atributo, no c.getSaldo()
 c.saldo = 50        # llama al setter</code></pre></figure>
 <h3 id="atributos-y-métodos-de-clase-static">Atributos y métodos de clase (<code>static</code>)</h3>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">class Estudiante:
+<figure><figcaption>Python</figcaption><pre><code>class Estudiante:
     universidad = &quot;UMSS&quot;          # atributo de clase (static)
     total = 0
 
@@ -809,7 +524,7 @@ c.saldo = 50        # llama al setter</code></pre></figure>
 Estudiante.es_nota_valida(85)
 e = Estudiante.desde_texto(&quot;  Luis &quot;)</code></pre></figure>
 <h3 id="herencia">Herencia</h3>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">public class Animal {
+<figure><figcaption>Java</figcaption><pre><code>public class Animal {
     protected String nombre;
     public Animal(String nombre) { this.nombre = nombre; }
     public String sonido() { return &quot;...&quot;; }
@@ -819,7 +534,7 @@ public class Perro extends Animal {
     public Perro(String nombre) { super(nombre); }
     @Override
     public String sonido() { return &quot;Guau&quot;; }
-}</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">class Animal:
+}</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>class Animal:
     def __init__(self, nombre):
         self.nombre = nombre
 
@@ -837,11 +552,11 @@ class Perro(Animal):                  # extends
 
 
 p = Perro(&quot;Firulais&quot;, &quot;Mestizo&quot;)
-isinstance(p, Animal)    # True  (instanceof)</code></pre></figure></div>
+isinstance(p, Animal)    # True  (instanceof)</code></pre></figure>
 <p>Python permite <strong>herencia múltiple</strong>: <code>class C(A, B):</code>.</p>
 <h3 id="clases-abstractas-e-interfaces">Clases abstractas e interfaces</h3>
 <p>No hay <code>interface</code>. Se usan clases abstractas:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">from abc import ABC, abstractmethod
+<figure><figcaption>Python</figcaption><pre><code>from abc import ABC, abstractmethod
 
 class Figura(ABC):
     @abstractmethod
@@ -860,7 +575,7 @@ class Circulo(Figura):
 # Figura()  → TypeError: no se puede instanciar</code></pre></figure>
 <h3 id="duck-typing">Duck typing</h3>
 <p>Python no verifica tipos: si un objeto tiene el método que llamas, funciona. <em>"Si camina como pato y hace cuac, es un pato."</em></p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">class Pato:
+<figure><figcaption>Python</figcaption><pre><code>class Pato:
     def hablar(self): return &quot;Cuac&quot;
 
 class Robot:
@@ -870,8 +585,8 @@ for x in [Pato(), Robot()]:
     print(x.hablar())     # no necesitan una interfaz común</code></pre></figure>
 <h3 id="métodos-especiales-dunder">Métodos especiales ("dunder")</h3>
 <p>Equivalen a sobrescribir <code>toString</code>, <code>equals</code>, <code>compareTo</code>, etc.</p>
-<div class="table-wrap"><table><thead><tr><th>Python</th><th>Java</th><th>Se usa con</th></tr></thead><tbody><tr><td><code>__str__</code></td><td><code>toString()</code></td><td><code>print(obj)</code>, <code>str(obj)</code></td></tr><tr><td><code>__repr__</code></td><td>—</td><td>representación para depurar</td></tr><tr><td><code>__eq__</code></td><td><code>equals()</code></td><td><code>a == b</code></td></tr><tr><td><code>__hash__</code></td><td><code>hashCode()</code></td><td>usar en <code>set</code>/<code>dict</code></td></tr><tr><td><code>__lt__</code></td><td><code>compareTo()</code></td><td><code>a &lt; b</code>, <code>sorted()</code></td></tr><tr><td><code>__len__</code></td><td><code>size()</code></td><td><code>len(obj)</code></td></tr><tr><td><code>__add__</code></td><td>—</td><td><code>a + b</code> (sobrecarga de operadores)</td></tr></tbody></table></div>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">class Punto:
+<table><thead><tr><th>Python</th><th>Java</th><th>Se usa con</th></tr></thead><tbody><tr><td><code>__str__</code></td><td><code>toString()</code></td><td><code>print(obj)</code>, <code>str(obj)</code></td></tr><tr><td><code>__repr__</code></td><td>—</td><td>representación para depurar</td></tr><tr><td><code>__eq__</code></td><td><code>equals()</code></td><td><code>a == b</code></td></tr><tr><td><code>__hash__</code></td><td><code>hashCode()</code></td><td>usar en <code>set</code>/<code>dict</code></td></tr><tr><td><code>__lt__</code></td><td><code>compareTo()</code></td><td><code>a &lt; b</code>, <code>sorted()</code></td></tr><tr><td><code>__len__</code></td><td><code>size()</code></td><td><code>len(obj)</code></td></tr><tr><td><code>__add__</code></td><td>—</td><td><code>a + b</code> (sobrecarga de operadores)</td></tr></tbody></table>
+<figure><figcaption>Python</figcaption><pre><code>class Punto:
     def __init__(self, x, y):
         self.x = x
         self.y = y
@@ -889,7 +604,7 @@ for x in [Pato(), Robot()]:
 print(Punto(1, 2) + Punto(3, 4))   # (4, 6)</code></pre></figure>
 <h3 id="dataclass-como-record-de-java"><code>dataclass</code> (como <code>record</code> de Java)</h3>
 <p>Genera <code>__init__</code>, <code>__repr__</code> y <code>__eq__</code> automáticamente:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">from dataclasses import dataclass
+<figure><figcaption>Python</figcaption><pre><code>from dataclasses import dataclass
 
 @dataclass
 class Alumno:
@@ -902,14 +617,14 @@ print(a)                  # Alumno(nombre=&#x27;Ana&#x27;, nota=90)
 a == Alumno(&quot;Ana&quot;, 90)    # True</code></pre></figure>
 </section>
 <section id="14-excepciones">
-<h2><span class="num">14</span>Excepciones</h2>
-<div class="compare"><figure class="code code-java"><figcaption>Java</figcaption><pre><code class="language-java">try {
+<h2>14. Excepciones</h2>
+<figure><figcaption>Java</figcaption><pre><code>try {
     int r = 10 / 0;
 } catch (ArithmeticException e) {
     System.out.println(&quot;Error: &quot; + e.getMessage());
 } finally {
     System.out.println(&quot;fin&quot;);
-}</code></pre></figure><figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">try:
+}</code></pre></figure><figure><figcaption>Python</figcaption><pre><code>try:
     r = 10 / 0
 except ZeroDivisionError as e:
     print(f&quot;Error: {e}&quot;)
@@ -918,34 +633,34 @@ except (ValueError, TypeError):
 else:
     print(&quot;sin errores&quot;)       # solo si no hubo excepción
 finally:
-    print(&quot;fin&quot;)</code></pre></figure></div>
+    print(&quot;fin&quot;)</code></pre></figure>
 <p>Lanzar (<code>throw</code> → <code>raise</code>):</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def dividir(a, b):
+<figure><figcaption>Python</figcaption><pre><code>def dividir(a, b):
     if b == 0:
         raise ValueError(&quot;b no puede ser 0&quot;)
     return a / b</code></pre></figure>
 <p>Excepción propia:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">class SaldoInsuficienteError(Exception):
+<figure><figcaption>Python</figcaption><pre><code>class SaldoInsuficienteError(Exception):
     pass
 
 raise SaldoInsuficienteError(&quot;No alcanza&quot;)</code></pre></figure>
 <p>No hay excepciones "checked": no existe <code>throws</code>.</p>
 <p>Excepciones comunes:</p>
-<div class="table-wrap"><table><thead><tr><th>Python</th><th>Cuándo</th></tr></thead><tbody><tr><td><code>ValueError</code></td><td><code>int("abc")</code></td></tr><tr><td><code>TypeError</code></td><td><code>"a" + 1</code></td></tr><tr><td><code>IndexError</code></td><td>índice fuera de rango en lista</td></tr><tr><td><code>KeyError</code></td><td>clave inexistente en dict</td></tr><tr><td><code>ZeroDivisionError</code></td><td>división entre 0</td></tr><tr><td><code>AttributeError</code></td><td>atributo/método inexistente (a veces por <code>None</code>)</td></tr><tr><td><code>FileNotFoundError</code></td><td>archivo no existe</td></tr></tbody></table></div>
+<table><thead><tr><th>Python</th><th>Cuándo</th></tr></thead><tbody><tr><td><code>ValueError</code></td><td><code>int("abc")</code></td></tr><tr><td><code>TypeError</code></td><td><code>"a" + 1</code></td></tr><tr><td><code>IndexError</code></td><td>índice fuera de rango en lista</td></tr><tr><td><code>KeyError</code></td><td>clave inexistente en dict</td></tr><tr><td><code>ZeroDivisionError</code></td><td>división entre 0</td></tr><tr><td><code>AttributeError</code></td><td>atributo/método inexistente (a veces por <code>None</code>)</td></tr><tr><td><code>FileNotFoundError</code></td><td>archivo no existe</td></tr></tbody></table>
 </section>
 <section id="15-módulos-paquetes-y-main">
-<h2><span class="num">15</span>Módulos, paquetes y <code>main</code></h2>
+<h2>15. Módulos, paquetes y <code>main</code></h2>
 <p>Cada archivo <code>.py</code> es un <strong>módulo</strong>. Una carpeta con módulos es un <strong>paquete</strong>.</p>
-<figure class="code code-text"><figcaption>Texto</figcaption><pre><code class="language-plaintext">proyecto/
+<figure><figcaption>Texto</figcaption><pre><code>proyecto/
 ├── main.py
 └── utilidades/
     ├── __init__.py      # (opcional desde 3.3, pero recomendable)
     └── matematica.py</code></pre></figure>
 <p><code>utilidades/matematica.py</code>:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def factorial(n):
+<figure><figcaption>Python</figcaption><pre><code>def factorial(n):
     return 1 if n &lt;= 1 else n * factorial(n - 1)</code></pre></figure>
 <p><code>main.py</code>:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">import math                                  # librería estándar
+<figure><figcaption>Python</figcaption><pre><code>import math                                  # librería estándar
 from utilidades.matematica import factorial
 from random import randint
 import datetime as dt                        # alias
@@ -955,7 +670,7 @@ print(factorial(5))      # 120
 print(randint(1, 6))</code></pre></figure>
 <h3 id="el-main-de-python">El "main" de Python</h3>
 <p>Cuando importas un módulo, <strong>todo su código se ejecuta</strong>. Para que cierto código corra solo al ejecutar el archivo directamente:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def main():
+<figure><figcaption>Python</figcaption><pre><code>def main():
     print(&quot;programa principal&quot;)
 
 
@@ -963,11 +678,11 @@ if __name__ == &quot;__main__&quot;:
     main()</code></pre></figure>
 <p><code>__name__</code> vale <code>"__main__"</code> solo en el archivo que ejecutaste con <code>python3</code>.</p>
 <h3 id="librería-estándar-útil">Librería estándar útil</h3>
-<div class="table-wrap"><table><thead><tr><th>Módulo</th><th>Para qué</th></tr></thead><tbody><tr><td><code>math</code></td><td><code>sqrt</code>, <code>pi</code>, <code>floor</code>, <code>ceil</code>, <code>gcd</code></td></tr><tr><td><code>random</code></td><td><code>randint</code>, <code>choice</code>, <code>shuffle</code></td></tr><tr><td><code>datetime</code></td><td>fechas y horas</td></tr><tr><td><code>os</code>, <code>pathlib</code></td><td>archivos y rutas</td></tr><tr><td><code>sys</code></td><td>argumentos (<code>sys.argv</code>), salir</td></tr><tr><td><code>json</code></td><td>leer/escribir JSON</td></tr><tr><td><code>collections</code></td><td><code>Counter</code>, <code>defaultdict</code>, <code>deque</code></td></tr><tr><td><code>itertools</code></td><td>combinaciones, permutaciones</td></tr></tbody></table></div>
+<table><thead><tr><th>Módulo</th><th>Para qué</th></tr></thead><tbody><tr><td><code>math</code></td><td><code>sqrt</code>, <code>pi</code>, <code>floor</code>, <code>ceil</code>, <code>gcd</code></td></tr><tr><td><code>random</code></td><td><code>randint</code>, <code>choice</code>, <code>shuffle</code></td></tr><tr><td><code>datetime</code></td><td>fechas y horas</td></tr><tr><td><code>os</code>, <code>pathlib</code></td><td>archivos y rutas</td></tr><tr><td><code>sys</code></td><td>argumentos (<code>sys.argv</code>), salir</td></tr><tr><td><code>json</code></td><td>leer/escribir JSON</td></tr><tr><td><code>collections</code></td><td><code>Counter</code>, <code>defaultdict</code>, <code>deque</code></td></tr><tr><td><code>itertools</code></td><td>combinaciones, permutaciones</td></tr></tbody></table>
 </section>
 <section id="16-archivos">
-<h2><span class="num">16</span>Archivos</h2>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python"># Escribir
+<h2>16. Archivos</h2>
+<figure><figcaption>Python</figcaption><pre><code># Escribir
 with open(&quot;datos.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
     f.write(&quot;Línea 1\n&quot;)
     f.write(&quot;Línea 2\n&quot;)
@@ -987,7 +702,7 @@ with open(&quot;datos.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f
 <p><code>with</code> cierra el archivo automáticamente (como try-with-resources en Java).</p>
 <p>Modos: <code>"r"</code> leer, <code>"w"</code> escribir (borra contenido), <code>"a"</code> añadir, <code>"rb"</code>/<code>"wb"</code> binario.</p>
 <p>JSON:</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">import json
+<figure><figcaption>Python</figcaption><pre><code>import json
 
 datos = {&quot;nombre&quot;: &quot;Ana&quot;, &quot;notas&quot;: [90, 85]}
 with open(&quot;datos.json&quot;, &quot;w&quot;) as f:
@@ -997,9 +712,9 @@ with open(&quot;datos.json&quot;) as f:
     cargado = json.load(f)</code></pre></figure>
 </section>
 <section id="17-type-hints">
-<h2><span class="num">17</span>Type hints</h2>
+<h2>17. Type hints</h2>
 <p>Si extrañas los tipos de Java, puedes anotarlos. <strong>Python no los verifica al ejecutar</strong>, pero el IDE y herramientas como <code>mypy</code> sí.</p>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def promedio(notas: list[float]) -&gt; float:
+<figure><figcaption>Python</figcaption><pre><code>def promedio(notas: list[float]) -&gt; float:
     return sum(notas) / len(notas)
 
 
@@ -1009,10 +724,10 @@ resultado: int | None = None          # puede ser int o None (Optional)</code></
 <p>Recomendado en proyectos medianos/grandes: hace el código más claro y el autocompletado mejor.</p>
 </section>
 <section id="18-herramientas-pip-y-entornos-virtuales">
-<h2><span class="num">18</span>Herramientas: pip y entornos virtuales</h2>
+<h2>18. Herramientas: pip y entornos virtuales</h2>
 <p><code>pip</code> es como Maven/Gradle pero solo para instalar librerías.</p>
 <p>Buena práctica: un <strong>entorno virtual</strong> por proyecto (aísla dependencias):</p>
-<figure class="code code-bash"><figcaption>Terminal</figcaption><pre><code class="language-bash">python3 -m venv .venv            # crear
+<figure><figcaption>Terminal</figcaption><pre><code>python3 -m venv .venv            # crear
 source .venv/bin/activate        # activar (macOS/Linux)
 # .venv\Scripts\activate         # activar (Windows)
 
@@ -1024,16 +739,16 @@ deactivate                       # salir del entorno</code></pre></figure>
 <p>IDEs recomendados: <strong>VS Code</strong> (extensión Python) o <strong>PyCharm</strong> (de JetBrains, parecido a IntelliJ).</p>
 </section>
 <section id="19-errores-típicos-de-un-programador-java">
-<h2><span class="num">19</span>Errores típicos de un programador Java</h2>
-<div class="table-wrap"><table><thead><tr><th>Error</th><th>Correcto</th></tr></thead><tbody><tr><td><code>i++</code></td><td><code>i += 1</code></td></tr><tr><td><code>true</code>, <code>false</code>, <code>null</code></td><td><code>True</code>, <code>False</code>, <code>None</code></td></tr><tr><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr><tr><td><code>else if</code></td><td><code>elif</code></td></tr><tr><td>Olvidar <code>:</code> al final de <code>if</code>/<code>for</code>/<code>def</code></td><td><code>if x &gt; 0:</code></td></tr><tr><td>Olvidar <code>self</code> en métodos</td><td><code>def metodo(self):</code></td></tr><tr><td>Acceder a <code>nombre</code> en vez de <code>self.nombre</code></td><td><code>self.nombre</code></td></tr><tr><td><code>"Edad: " + 20</code></td><td><code>f"Edad: {20}"</code></td></tr><tr><td><code>lista.length</code> / <code>lista.size()</code></td><td><code>len(lista)</code></td></tr><tr><td><code>7 / 2</code> esperando <code>3</code></td><td><code>7 // 2</code></td></tr><tr><td><code>for (int i = 0; ...)</code></td><td><code>for i in range(n):</code></td></tr><tr><td><code>new Clase()</code></td><td><code>Clase()</code></td></tr><tr><td><code>x == None</code></td><td><code>x is None</code></td></tr><tr><td><code>{}</code> para set vacío</td><td><code>set()</code></td></tr><tr><td>Sobrecargar métodos</td><td>Parámetros por defecto</td></tr><tr><td>Mezclar tabs y espacios</td><td>Solo 4 espacios</td></tr></tbody></table></div>
+<h2>19. Errores típicos de un programador Java</h2>
+<table><thead><tr><th>Error</th><th>Correcto</th></tr></thead><tbody><tr><td><code>i++</code></td><td><code>i += 1</code></td></tr><tr><td><code>true</code>, <code>false</code>, <code>null</code></td><td><code>True</code>, <code>False</code>, <code>None</code></td></tr><tr><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr><tr><td><code>else if</code></td><td><code>elif</code></td></tr><tr><td>Olvidar <code>:</code> al final de <code>if</code>/<code>for</code>/<code>def</code></td><td><code>if x &gt; 0:</code></td></tr><tr><td>Olvidar <code>self</code> en métodos</td><td><code>def metodo(self):</code></td></tr><tr><td>Acceder a <code>nombre</code> en vez de <code>self.nombre</code></td><td><code>self.nombre</code></td></tr><tr><td><code>"Edad: " + 20</code></td><td><code>f"Edad: {20}"</code></td></tr><tr><td><code>lista.length</code> / <code>lista.size()</code></td><td><code>len(lista)</code></td></tr><tr><td><code>7 / 2</code> esperando <code>3</code></td><td><code>7 // 2</code></td></tr><tr><td><code>for (int i = 0; ...)</code></td><td><code>for i in range(n):</code></td></tr><tr><td><code>new Clase()</code></td><td><code>Clase()</code></td></tr><tr><td><code>x == None</code></td><td><code>x is None</code></td></tr><tr><td><code>{}</code> para set vacío</td><td><code>set()</code></td></tr><tr><td>Sobrecargar métodos</td><td>Parámetros por defecto</td></tr><tr><td>Mezclar tabs y espacios</td><td>Solo 4 espacios</td></tr></tbody></table>
 </section>
 <section id="20-ejercicios">
-<h2><span class="num">20</span>Ejercicios</h2>
+<h2>20. Ejercicios</h2>
 <p>Resuélvelos en orden. Cada uno practica una sección.</p>
-<ol class="exercises"><li><strong>Variables/IO</strong>: Pide nombre y año de nacimiento; imprime <code>"Hola X, tienes N años"</code> con f-string.</li><li><strong>Condicionales</strong>: Lee una nota (0–100) e imprime <code>Excelente</code> (≥90), <code>Aprobado</code> (≥51) o <code>Reprobado</code>. Valida el rango con comparación encadenada.</li><li><strong>Bucles</strong>: Imprime la tabla de multiplicar de un número usando <code>range</code>.</li><li><strong>Strings</strong>: Determina si una palabra es palíndromo (pista: <code>s[::-1]</code>).</li><li><strong>Listas</strong>: Lee números separados por espacios; imprime suma, promedio, máximo y la lista ordenada descendente.</li><li><strong>Comprehensions</strong>: A partir de <code>range(1, 21)</code>, crea una lista con los cuadrados de los impares.</li><li><strong>Diccionarios</strong>: Cuenta cuántas veces aparece cada palabra en una frase.</li><li><strong>Funciones</strong>: Escribe <code>es_primo(n)</code> y úsala para listar los primos menores a 100.</li><li><strong>POO</strong>: Crea <code>CuentaBancaria</code> con <code>depositar</code>, <code>retirar</code> (lanza excepción si no hay saldo) y <code>__str__</code>.</li><li><strong>Herencia</strong>: <code>Figura</code> abstracta con <code>area()</code>; subclases <code>Rectangulo</code> y <code>Circulo</code>. Recorre una lista de figuras e imprime sus áreas.</li><li><strong>Archivos</strong>: Guarda una lista de alumnos y notas en un JSON y luego léela para calcular el promedio.</li></ol>
+<ol><li><strong>Variables/IO</strong>: Pide nombre y año de nacimiento; imprime <code>"Hola X, tienes N años"</code> con f-string.</li><li><strong>Condicionales</strong>: Lee una nota (0–100) e imprime <code>Excelente</code> (≥90), <code>Aprobado</code> (≥51) o <code>Reprobado</code>. Valida el rango con comparación encadenada.</li><li><strong>Bucles</strong>: Imprime la tabla de multiplicar de un número usando <code>range</code>.</li><li><strong>Strings</strong>: Determina si una palabra es palíndromo (pista: <code>s[::-1]</code>).</li><li><strong>Listas</strong>: Lee números separados por espacios; imprime suma, promedio, máximo y la lista ordenada descendente.</li><li><strong>Comprehensions</strong>: A partir de <code>range(1, 21)</code>, crea una lista con los cuadrados de los impares.</li><li><strong>Diccionarios</strong>: Cuenta cuántas veces aparece cada palabra en una frase.</li><li><strong>Funciones</strong>: Escribe <code>es_primo(n)</code> y úsala para listar los primos menores a 100.</li><li><strong>POO</strong>: Crea <code>CuentaBancaria</code> con <code>depositar</code>, <code>retirar</code> (lanza excepción si no hay saldo) y <code>__str__</code>.</li><li><strong>Herencia</strong>: <code>Figura</code> abstracta con <code>area()</code>; subclases <code>Rectangulo</code> y <code>Circulo</code>. Recorre una lista de figuras e imprime sus áreas.</li><li><strong>Archivos</strong>: Guarda una lista de alumnos y notas en un JSON y luego léela para calcular el promedio.</li></ol>
 <details>
 <summary>Solución ejercicio 4 y 7 (intenta antes de ver)</summary>
-<figure class="code code-python"><figcaption>Python</figcaption><pre><code class="language-python">def es_palindromo(palabra):
+<figure><figcaption>Python</figcaption><pre><code>def es_palindromo(palabra):
     p = palabra.lower().replace(&quot; &quot;, &quot;&quot;)
     return p == p[::-1]
 
@@ -1048,8 +763,8 @@ print(conteo)   # {&#x27;el&#x27;: 3, &#x27;perro&#x27;: 1, &#x27;y&#x27;: 2, &#
 </details>
 </section>
 <section id="21-chuleta-java--python">
-<h2><span class="num">21</span>Chuleta Java → Python</h2>
-<div class="table-wrap"><table><thead><tr><th>Java</th><th>Python</th></tr></thead><tbody><tr><td><code>System.out.println(x)</code></td><td><code>print(x)</code></td></tr><tr><td><code>System.out.print(x)</code></td><td><code>print(x, end="")</code></td></tr><tr><td><code>Scanner.nextLine()</code></td><td><code>input()</code></td></tr><tr><td><code>Integer.parseInt(s)</code></td><td><code>int(s)</code></td></tr><tr><td><code>String.valueOf(n)</code></td><td><code>str(n)</code></td></tr><tr><td><code>s.length()</code></td><td><code>len(s)</code></td></tr><tr><td><code>s.charAt(i)</code></td><td><code>s[i]</code></td></tr><tr><td><code>s.substring(a, b)</code></td><td><code>s[a:b]</code></td></tr><tr><td><code>s.equals(t)</code></td><td><code>s == t</code></td></tr><tr><td><code>s.contains(t)</code></td><td><code>t in s</code></td></tr><tr><td><code>s.trim()</code></td><td><code>s.strip()</code></td></tr><tr><td><code>new ArrayList&lt;&gt;()</code></td><td><code>[]</code></td></tr><tr><td><code>list.add(x)</code></td><td><code>lista.append(x)</code></td></tr><tr><td><code>list.get(i)</code></td><td><code>lista[i]</code></td></tr><tr><td><code>list.size()</code></td><td><code>len(lista)</code></td></tr><tr><td><code>new HashMap&lt;&gt;()</code></td><td><code>{}</code></td></tr><tr><td><code>map.put(k, v)</code></td><td><code>d[k] = v</code></td></tr><tr><td><code>map.getOrDefault(k, d)</code></td><td><code>d.get(k, d)</code></td></tr><tr><td><code>new HashSet&lt;&gt;()</code></td><td><code>set()</code></td></tr><tr><td><code>Collections.sort(list)</code></td><td><code>lista.sort()</code></td></tr><tr><td><code>Math.max(a, b)</code></td><td><code>max(a, b)</code></td></tr><tr><td><code>Math.pow(a, b)</code></td><td><code>a ** b</code></td></tr><tr><td><code>Math.abs(x)</code></td><td><code>abs(x)</code></td></tr><tr><td><code>for (T x : col)</code></td><td><code>for x in col:</code></td></tr><tr><td><code>for (int i=0;i&lt;n;i++)</code></td><td><code>for i in range(n):</code></td></tr><tr><td><code>this</code></td><td><code>self</code></td></tr><tr><td><code>super(...)</code></td><td><code>super().__init__(...)</code></td></tr><tr><td><code>extends A</code></td><td><code>class B(A):</code></td></tr><tr><td><code>instanceof</code></td><td><code>isinstance(obj, Clase)</code></td></tr><tr><td><code>toString()</code></td><td><code>__str__</code></td></tr><tr><td><code>throw new E(...)</code></td><td><code>raise E(...)</code></td></tr><tr><td><code>catch (E e)</code></td><td><code>except E as e:</code></td></tr><tr><td><code>a ? b : c</code></td><td><code>b if a else c</code></td></tr><tr><td><code>x -&gt; x * 2</code></td><td><code>lambda x: x * 2</code></td></tr><tr><td><code>import java.util.*;</code></td><td><code>import modulo</code> / <code>from modulo import algo</code></td></tr></tbody></table></div>
+<h2>21. Chuleta Java → Python</h2>
+<table><thead><tr><th>Java</th><th>Python</th></tr></thead><tbody><tr><td><code>System.out.println(x)</code></td><td><code>print(x)</code></td></tr><tr><td><code>System.out.print(x)</code></td><td><code>print(x, end="")</code></td></tr><tr><td><code>Scanner.nextLine()</code></td><td><code>input()</code></td></tr><tr><td><code>Integer.parseInt(s)</code></td><td><code>int(s)</code></td></tr><tr><td><code>String.valueOf(n)</code></td><td><code>str(n)</code></td></tr><tr><td><code>s.length()</code></td><td><code>len(s)</code></td></tr><tr><td><code>s.charAt(i)</code></td><td><code>s[i]</code></td></tr><tr><td><code>s.substring(a, b)</code></td><td><code>s[a:b]</code></td></tr><tr><td><code>s.equals(t)</code></td><td><code>s == t</code></td></tr><tr><td><code>s.contains(t)</code></td><td><code>t in s</code></td></tr><tr><td><code>s.trim()</code></td><td><code>s.strip()</code></td></tr><tr><td><code>new ArrayList&lt;&gt;()</code></td><td><code>[]</code></td></tr><tr><td><code>list.add(x)</code></td><td><code>lista.append(x)</code></td></tr><tr><td><code>list.get(i)</code></td><td><code>lista[i]</code></td></tr><tr><td><code>list.size()</code></td><td><code>len(lista)</code></td></tr><tr><td><code>new HashMap&lt;&gt;()</code></td><td><code>{}</code></td></tr><tr><td><code>map.put(k, v)</code></td><td><code>d[k] = v</code></td></tr><tr><td><code>map.getOrDefault(k, d)</code></td><td><code>d.get(k, d)</code></td></tr><tr><td><code>new HashSet&lt;&gt;()</code></td><td><code>set()</code></td></tr><tr><td><code>Collections.sort(list)</code></td><td><code>lista.sort()</code></td></tr><tr><td><code>Math.max(a, b)</code></td><td><code>max(a, b)</code></td></tr><tr><td><code>Math.pow(a, b)</code></td><td><code>a ** b</code></td></tr><tr><td><code>Math.abs(x)</code></td><td><code>abs(x)</code></td></tr><tr><td><code>for (T x : col)</code></td><td><code>for x in col:</code></td></tr><tr><td><code>for (int i=0;i&lt;n;i++)</code></td><td><code>for i in range(n):</code></td></tr><tr><td><code>this</code></td><td><code>self</code></td></tr><tr><td><code>super(...)</code></td><td><code>super().__init__(...)</code></td></tr><tr><td><code>extends A</code></td><td><code>class B(A):</code></td></tr><tr><td><code>instanceof</code></td><td><code>isinstance(obj, Clase)</code></td></tr><tr><td><code>toString()</code></td><td><code>__str__</code></td></tr><tr><td><code>throw new E(...)</code></td><td><code>raise E(...)</code></td></tr><tr><td><code>catch (E e)</code></td><td><code>except E as e:</code></td></tr><tr><td><code>a ? b : c</code></td><td><code>b if a else c</code></td></tr><tr><td><code>x -&gt; x * 2</code></td><td><code>lambda x: x * 2</code></td></tr><tr><td><code>import java.util.*;</code></td><td><code>import modulo</code> / <code>from modulo import algo</code></td></tr></tbody></table>
 <h3 id="recursos-para-seguir">Recursos para seguir</h3>
 <ul><li>Tutorial oficial (en español): <a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">https://docs.python.org/es/3/tutorial/</a></li><li>Guía de estilo PEP 8: <a href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener">https://peps.python.org/pep-0008/</a></li><li>Práctica: ejercicios en <a href="https://www.hackerrank.com/domains/python" target="_blank" rel="noopener">https://www.hackerrank.com/domains/python</a> o <a href="https://exercism.org/tracks/python" target="_blank" rel="noopener">https://exercism.org/tracks/python</a></li></ul>
 </section>
@@ -1063,55 +778,5 @@ print(conteo)   # {&#x27;el&#x27;: 3, &#x27;perro&#x27;: 1, &#x27;y&#x27;: 2, &#
     </footer>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
-  <script>
-    // Resaltado de sintaxis (si el CDN no carga, el código se ve igual sin colores)
-    if (window.hljs) hljs.highlightAll();
-
-    // Tema claro / oscuro
-    const root = document.documentElement;
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved) root.dataset.theme = saved;
-    } catch (e) {}
-    document.querySelector(".theme-toggle").addEventListener("click", () => {
-      const dark = root.dataset.theme
-        ? root.dataset.theme === "dark"
-        : matchMedia("(prefers-color-scheme: dark)").matches;
-      root.dataset.theme = dark ? "light" : "dark";
-      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    });
-
-    // Menú móvil
-    const sidebar = document.getElementById("sidebar");
-    const menuBtn = document.querySelector(".menu-toggle");
-    menuBtn.addEventListener("click", () => {
-      const open = sidebar.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", open);
-    });
-    sidebar.addEventListener("click", (e) => {
-      if (e.target.closest("a")) {
-        sidebar.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", false);
-      }
-    });
-
-    // Resalta en el índice la sección visible
-    const links = new Map(
-      [...sidebar.querySelectorAll("li a")].map((a) => [a.getAttribute("href").slice(1), a])
-    );
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach((a) => a.classList.remove("active"));
-        const link = links.get(entry.target.id);
-        if (link) link.classList.add("active");
-      });
-    }, { rootMargin: "-20% 0px -70% 0px" });
-    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
-  </script>
 </body>
 </html>
