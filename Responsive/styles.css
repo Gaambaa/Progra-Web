@@ -1,0 +1,10 @@
+/* Mobile first */
+
+@media (orientation: portrait) {
+}
+
+@media (orientation: landscape) {
+}
+
+@media print {
+}
