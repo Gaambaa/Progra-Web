@@ -76,7 +76,6 @@ body > aside nav ol a {
   border-radius: var(--radius-sm);
 }
 
-body > aside nav ol a:hover,
 body > aside nav ol a:focus {
   background: var(--red-soft);
   color: var(--ink);

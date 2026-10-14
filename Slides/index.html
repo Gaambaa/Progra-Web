@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Editor de Slides</title>
+
+  <!-- Importar W3.CSS -->
+  <link rel="stylesheet"
+        href="https://www.w3schools.com/w3css/5/w3.css">
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JavaScript -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="w3-container encabezado">
+    <h1>Editor de Slides</h1>
+
+    <nav class="w3-bar">
+      <button id="agregar"
+              class="w3-button w3-round">
+        + Nueva diapositiva
+      </button>
+
+      <button id="eliminar"
+              class="w3-button w3-round">
+        Eliminar
+      </button>
+
+      <button id="guardar"
+              class="w3-button w3-round">
+        Guardar
+      </button>
+
+      <button id="presentar"
+              class="w3-button w3-round">
+        Presentar
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="editor">
+
+      <!-- Herramientas -->
+      <div class="herramientas w3-card w3-round">
+
+        <label for="fuente">Fuente:</label>
+        <select id="fuente" class="w3-select w3-border">
+          <option value="Arial">Arial</option>
+          <option value="Georgia">Georgia</option>
+          <option value="monospace">Monospace</option>
+        </select>
+
+        <label for="tamano">Tamaño:</label>
+        <select id="tamano" class="w3-select w3-border">
+          <option value="12">12 px</option>
+          <option value="16" selected>16 px</option>
+          <option value="20">20 px</option>
+          <option value="24">24 px</option>
+          <option value="32">32 px</option>
+        </select>
+
+        <label for="color">Color:</label>
+        <input type="color"
+               id="color"
+               value="#000000">
+
+      </div>
+
+      <!-- Diapositiva editable -->
+      <article id="slide" class="w3-card-4">
+
+        <input
+          type="text"
+          id="titulo"
+          placeholder="Título de la diapositiva"
+          value="Mi documento"
+        >
+
+        <div id="contenido"
+             contenteditable="true">
+          Escribe aquí el contenido de tu diapositiva...
+        </div>
+
+      </article>
+
+      <p class="ayuda">
+        Usa las flechas para navegar en presentación.
+        Presiona Escape para salir.
+      </p>
+
+    </section>
+
+    <!-- Barra lateral -->
+    <aside class="w3-container">
+      <h2>Diapositivas</h2>
+
+      <div id="lista-slides"
+           class="w3-bar-block">
+      </div>
+    </aside>
+
+  </main>
+
+</body>
+</html>

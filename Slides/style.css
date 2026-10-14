@@ -1,0 +1,261 @@
+
+/* Colores Borussia Dortmund */
+:root {
+  --amarillo: #fde100;
+  --negro: #111111;
+  --blanco: #ffffff;
+  --gris: #f3f3f3;
+  --borde: #dedede;
+}
+
+/* Estilos generales */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--gris);
+  color: var(--negro);
+  font-family: Arial, sans-serif;
+}
+
+/* Encabezado */
+.encabezado {
+  background: var(--amarillo);
+  border-bottom: 3px solid var(--negro);
+  padding: 14px 24px;
+}
+
+.encabezado h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* Navegación */
+nav.w3-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Botones */
+nav .w3-button {
+  background: var(--negro);
+  color: var(--amarillo);
+  font-weight: 700;
+  border: 1px solid var(--negro);
+}
+
+nav .w3-button:hover {
+  background: var(--blanco) !important;
+  color: var(--negro) !important;
+}
+
+#eliminar {
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+/* Contenido principal */
+main {
+  display: flex;
+  min-height: calc(100vh - 120px);
+}
+
+/* Editor */
+.editor {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* Barra de herramientas */
+.herramientas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--blanco);
+  padding: 14px;
+  margin-bottom: 24px;
+  border-left: 5px solid var(--amarillo);
+}
+
+.herramientas label {
+  font-weight: 700;
+}
+
+.herramientas .w3-select {
+  width: auto;
+  min-width: 100px;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+#color {
+  width: 48px;
+  height: 36px;
+  border: 1px solid var(--borde);
+  border-radius: 5px;
+  padding: 3px;
+  background: white;
+  cursor: pointer;
+}
+
+/* Diapositiva 16:9 */
+#slide {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  background: var(--blanco);
+  padding: 5%;
+  border: 2px solid var(--negro);
+  border-radius: 5px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: auto;
+}
+
+/* Título */
+#titulo {
+  width: 100%;
+  border: 0;
+  border-bottom: 3px solid var(--amarillo);
+  outline: 0;
+  padding: 0 0 12px;
+  background: transparent;
+  color: var(--negro);
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 800;
+}
+
+/* Contenido */
+#contenido {
+  flex: 1;
+  min-height: 60px;
+  outline: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ayuda {
+  max-width: 960px;
+  margin: 12px auto;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Barra lateral */
+aside {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 20px !important;
+  border-left: 4px solid var(--amarillo);
+}
+
+aside h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: var(--amarillo);
+}
+
+#lista-slides {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Botones de diapositivas */
+.slide-item.w3-button {
+  width: 100%;
+  min-height: 62px;
+  text-align: left;
+  background: var(--blanco);
+  color: var(--negro);
+  border: 2px solid var(--borde);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-radius: 5px;
+}
+
+.slide-item.w3-button:hover {
+  background: #fff8c0 !important;
+  color: var(--negro) !important;
+}
+
+.slide-item.activo {
+  border: 3px solid var(--amarillo);
+  background: var(--amarillo);
+  font-weight: 700;
+}
+
+/* Modo presentación */
+body.presentacion {
+  background: var(--negro);
+}
+
+body.presentacion header,
+body.presentacion aside,
+body.presentacion .herramientas,
+body.presentacion .ayuda {
+  display: none;
+}
+
+body.presentacion main {
+  height: 100vh;
+  min-height: 0;
+}
+
+body.presentacion .editor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+body.presentacion #slide {
+  width: min(100vw, 177.78vh);
+  max-width: none;
+  max-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.presentacion #titulo {
+  pointer-events: none;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+  }
+
+  .editor {
+    padding: 12px;
+  }
+
+  #slide {
+    padding: 20px;
+  }
+
+  aside {
+    width: 100%;
+    border-left: 0;
+    border-top: 4px solid var(--amarillo);
+  }
+
+  .herramientas {
+    gap: 8px;
+  }
+}
