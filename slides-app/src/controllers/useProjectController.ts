@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Project } from '../models/Project';
 import type { IProjectRepository } from '../models/ports/IProjectRepository';
 
@@ -10,6 +10,8 @@ export function useProjectController(repository: IProjectRepository) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Serializa escrituras para evitar desorden al editar rápidamente.
+  const pendingSaves = useRef<Promise<void>>(Promise.resolve());
 
   // Carga inicial: el estado se actualiza dentro de .then/.catch, no directo en el efecto
   useEffect(() => {
@@ -27,13 +29,11 @@ export function useProjectController(repository: IProjectRepository) {
         if (!cancelled) setLoading(false);
       });
 
-    // Si el componente se desmonta antes de que termine, no tocamos el estado
     return () => {
       cancelled = true;
     };
   }, [repository]);
 
-  // Vuelve a leer la lista después de crear o eliminar
   const refresh = useCallback(async () => {
     try {
       setProjects(await repository.getAll());
@@ -52,7 +52,6 @@ export function useProjectController(repository: IProjectRepository) {
       topic,
       createdAt: now,
       updatedAt: now,
-      // HU-02: el primer slide siempre es la portada
       slides: [{ id: crypto.randomUUID(), type: 'title', title: name }],
     };
     await repository.save(project);
@@ -61,9 +60,26 @@ export function useProjectController(repository: IProjectRepository) {
   };
 
   const deleteProject = async (id: string) => {
+    // Evita que una escritura de edición pendiente recree el proyecto eliminado.
+    await pendingSaves.current;
     await repository.delete(id);
     await refresh();
   };
 
-  return { projects, loading, error, createProject, deleteProject };
+  const updateProject = async (project: Project): Promise<void> => {
+    const updated: Project = { ...project, updatedAt: new Date().toISOString() };
+    // Actualización optimista: el usuario ve los cambios sin esperar IndexedDB.
+    setProjects((current) => current.map((item) => item.id === updated.id ? updated : item));
+    const save = pendingSaves.current.then(() => repository.save(updated));
+    pendingSaves.current = save.catch(() => {});
+    try {
+      await save;
+      setError(null);
+    } catch (reason) {
+      setError(toMessage(reason));
+      throw reason;
+    }
+  };
+
+  return { projects, loading, error, createProject, deleteProject, updateProject };
 }
