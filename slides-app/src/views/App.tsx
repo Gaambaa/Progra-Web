@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { IndexedDbProjectRepository } from '../infrastructure/IndexedDbProjectRepository';
+import { HttpMicroserviceRepository } from '../infrastructure/HttpMicroserviceRepository';
 import { useProjectController } from '../controllers/useProjectController';
 import { useSlideController } from '../controllers/useSlideController';
 import type { Slide } from '../models/Slide';
@@ -9,7 +9,7 @@ import PresentationView from './containers/PresentationView';
 import './slides.css';
 
 export default function App() {
-  const repository = useMemo(() => new IndexedDbProjectRepository(), []);
+  const repository = useMemo(() => new HttpMicroserviceRepository(), []);
   const { projects, loading, error, createProject, deleteProject, updateProject } =
     useProjectController(repository);
   const { addContentSlide, updateSlide, deleteSlide } = useSlideController(updateProject);
@@ -173,7 +173,7 @@ export default function App() {
             <div className="slides-empty-state">
               <h1>Bienvenido a Slides App</h1>
               <p>Crea un proyecto o selecciona uno existente para editar tus diapositivas.</p>
-              <p>Las presentaciones se guardan localmente en tu navegador con IndexedDB.</p>
+              <p>Las presentaciones se guardan en Firebase mediante una API REST.</p>
             </div>
           )}
         </div>
