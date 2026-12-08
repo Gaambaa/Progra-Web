@@ -31,14 +31,29 @@ export class HttpMicroserviceRepository implements IProjectRepository {
 
     // POST y PATCH - Guardar o actualizar
     async save(project: Project): Promise<void> {
-        const exists = this.knownIds.has(project.id);
+        let response = this.knownIds.has(project.id)
+            ? await this.send('PATCH', project)
+            : await this.send('POST', project);
 
-        const url = exists
+        // Si el proyecto ya existía en el servidor (409), se actualiza
+        if (response.status === 409) {
+            response = await this.send('PATCH', project);
+        }
+
+        if (!response.ok) {
+            throw new Error('Error al guardar el proyecto');
+        }
+
+        this.knownIds.add(project.id);
+    }
+
+    private send(method: 'POST' | 'PATCH', project: Project): Promise<Response> {
+        const url = method === 'PATCH'
             ? `${this.apiUrl}/${encodeURIComponent(project.id)}`
             : this.apiUrl;
 
-        const response = await fetch(url, {
-            method: exists ? 'PATCH' : 'POST',
+        return fetch(url, {
+            method,
 
             headers: {
                 'Content-Type': 'application/json'
@@ -46,12 +61,6 @@ export class HttpMicroserviceRepository implements IProjectRepository {
 
             body: JSON.stringify(project)
         });
-
-        if (!response.ok) {
-            throw new Error('Error al guardar el proyecto');
-        }
-
-        this.knownIds.add(project.id);
     }
 
     // DELETE - Eliminar proyecto

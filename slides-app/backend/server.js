@@ -84,6 +84,23 @@ app.patch('/api/projects/:id', async (req, res) => {
       }
     }
 
+    if ('name' in changes && (
+      typeof changes.name !== 'string' ||
+      !changes.name.trim()
+    )) {
+      return res.status(400).json({
+        error: 'El nombre del proyecto no puede estar vacío'
+      });
+    }
+
+    for (const field of ['author', 'topic']) {
+      if (field in changes && typeof changes[field] !== 'string') {
+        return res.status(400).json({
+          error: `El campo ${field} debe ser texto`
+        });
+      }
+    }
+
     if ('slides' in changes && (
       !Array.isArray(changes.slides) ||
       changes.slides[0]?.type !== 'title'
@@ -131,6 +148,24 @@ app.delete('/api/projects/:id', async (req, res) => {
       error: 'Error al eliminar proyecto'
     });
   }
+});
+
+// Errores no controlados (por ejemplo, JSON mal formado)
+app.use((error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      error: 'JSON inválido'
+    });
+  }
+
+  console.error(error);
+  res.status(error.status || 500).json({
+    error: 'Error interno del servidor'
+  });
 });
 
 // Iniciar servidor
