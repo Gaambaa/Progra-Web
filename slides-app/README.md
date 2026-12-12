@@ -1,17 +1,74 @@
 # Slides App
 
+## Integrantes
+
+| Integrante | GitHub |
+|---|---|
+| Franco Prieto Ayala | [Gaambaa](https://github.com/Gaambaa) |
+| Fabricio Cordova Caceres | [FabriCordovaCaceres](https://github.com/FabriCordovaCaceres) |
+
 Editor de presentaciones: frontend en React + Vite y backend en Express con Firestore, autenticación con JWT.
 
-## Desarrollo
+**Deploy:** <https://slides.gamby.tech>
+
+<details>
+<summary><strong>Instalación local</strong></summary>
+
+### Requisitos
+
+- [Node.js](https://nodejs.org) 22 o superior
+- [pnpm](https://pnpm.io) 12: `npm install -g pnpm`
+- Un proyecto de Firebase con Firestore activado
+
+### 1. Clonar el repositorio
 
 ```bash
-cd backend && npm install && npm run dev
-pnpm install && pnpm dev
+git clone https://github.com/Gaambaa/Progra-Web.git
+cd Progra-Web/slides-app
 ```
 
-El backend necesita `backend/serviceAccountKey.json` (clave de Firebase) y `backend/.env` (ver `backend/.env.example`; `JWT_SECRET` de al menos 32 caracteres, por ejemplo `openssl rand -hex 32`).
+### 2. Configurar el backend
 
-## Despliegue con Docker
+1. En la consola de Firebase, abre ⚙️ Configuración del proyecto → **Cuentas de servicio** → **Generar nueva clave privada**.
+2. Guarda el archivo descargado como `backend/serviceAccountKey.json`.
+3. Crea `backend/.env` con un secreto aleatorio para firmar los tokens (las variables están en `backend/.env.example`):
+
+   ```bash
+   printf 'JWT_SECRET=%s\nJWT_EXPIRES_IN=8h\n' "$(openssl rand -hex 32)" > backend/.env
+   ```
+
+`serviceAccountKey.json` y `.env` están en `.gitignore`: nunca los subas al repositorio.
+
+### 3. Levantar la aplicación
+
+Usa dos terminales, ambas dentro de `slides-app/`.
+
+Backend (API en `http://127.0.0.1:3001`):
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Frontend (Vite en `http://localhost:5173`):
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Abre <http://localhost:5173>, crea una cuenta y empieza a crear presentaciones. Vite reenvía las peticiones a `/api` al backend, así que no hace falta configurar CORS.
+
+### Comandos útiles
+
+| Comando | Qué hace |
+|---|---|
+| `pnpm test` | Ejecuta los tests (Jest) |
+| `pnpm lint` | Revisa el código con ESLint |
+| `pnpm build` | Compila el frontend para producción en `dist/` |
+
+### Despliegue con Docker
 
 `docker compose up -d --build` levanta dos contenedores:
 
@@ -24,80 +81,4 @@ Solo `web` se publica, en `127.0.0.1:8096`. El nginx del servidor recibe el domi
 
 Para actualizar: copiar el código al servidor y volver a ejecutar `docker compose up -d --build`.
 
----
-
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+</details>
