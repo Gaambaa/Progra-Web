@@ -70,15 +70,28 @@ Abre <http://localhost:5173>, crea una cuenta y empieza a crear presentaciones. 
 
 ### Despliegue con Docker
 
+Sirve tanto para correr la aplicación en tu propia máquina Linux como en un servidor. Necesitas [Docker](https://docs.docker.com/engine/install/) con el plugin Compose.
+
+1. Haz los pasos 1 y 2 de arriba (clonar el repositorio y crear `backend/serviceAccountKey.json` y `backend/.env`). No hace falta instalar Node ni pnpm.
+2. Desde `slides-app/`, construye y levanta los contenedores:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+3. Abre <http://localhost:8096>.
+
+Para detenerla: `docker compose down`.
+
 `docker compose up -d --build` levanta dos contenedores:
 
 - `api`: el backend (`backend/Dockerfile`). Lee `backend/.env` y monta `backend/serviceAccountKey.json` en solo lectura; ninguno de los dos entra en la imagen.
 - `web`: compila el frontend y lo sirve con nginx (`Dockerfile`, `nginx.conf`). Reenvía `/api/` al contenedor `api` y devuelve `index.html` en cualquier otra ruta.
 
-Solo `web` se publica, en `127.0.0.1:8096`. El nginx del servidor recibe el dominio y hace de proxy a ese puerto.
+Solo `web` se publica, en `127.0.0.1:8096`, así que únicamente se puede abrir desde la misma máquina. En el servidor, nginx recibe el dominio y hace de proxy a ese puerto.
 
-`TRUST_CF_HEADER=1` hace que el límite de intentos por IP use la cabecera `CF-Connecting-IP` de Cloudflare. Solo es seguro si el servidor acepta tráfico web únicamente desde Cloudflare (en la VPS lo garantiza ufw); sin Cloudflare, hay que quitarlo.
+`TRUST_CF_HEADER=1` hace que el límite de intentos por IP use la cabecera `CF-Connecting-IP` de Cloudflare. En local no afecta. En un servidor solo es seguro si acepta tráfico web únicamente desde Cloudflare (en nuestra VPS lo garantiza ufw); si no usas Cloudflare, quítalo de `docker-compose.yml`.
 
-Para actualizar: copiar el código al servidor y volver a ejecutar `docker compose up -d --build`.
+Para actualizar el servidor: copiar el código nuevo y volver a ejecutar `docker compose up -d --build`.
 
 </details>
