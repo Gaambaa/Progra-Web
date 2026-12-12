@@ -4,7 +4,8 @@ import db from './firebase.js';
 import { authRouter, requireAuth } from './auth.js';
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3001;
+const HOST = process.env.HOST || '127.0.0.1';
 
 app.use(express.json());
 
@@ -193,6 +194,6 @@ app.use((error, req, res, next) => {
 });
 
 // Iniciar servidor
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`Servidor activo en http://127.0.0.1:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Servidor activo en http://${HOST}:${PORT}`);
 });

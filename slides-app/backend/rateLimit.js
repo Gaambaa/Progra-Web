@@ -1,4 +1,15 @@
-import { rateLimit, MINUTE, HOUR } from 'express-rate-limit';
+import { rateLimit, ipKeyGenerator, MINUTE, HOUR } from 'express-rate-limit';
+
+// Detrás de Cloudflare todas las peticiones llegan desde sus servidores;
+// la IP real del visitante viene en la cabecera CF-Connecting-IP.
+// Solo se usa con TRUST_CF_HEADER=1, porque fuera de Cloudflare
+// cualquiera podría inventar esa cabecera para esquivar el límite.
+const trustCloudflare = process.env.TRUST_CF_HEADER === '1';
+
+function clientIp(req) {
+  const cfIp = trustCloudflare ? req.get('CF-Connecting-IP') : undefined;
+  return ipKeyGenerator(cfIp || req.ip);
+}
 
 // Respuesta 429 en JSON con los minutos que faltan para volver a intentar
 function tooManyAttempts(req, res) {
@@ -36,12 +47,14 @@ export const loginPerIpLimiter = rateLimit({
   ...common,
   windowMs: 15 * MINUTE,
   limit: 20,
-  skipSuccessfulRequests: true
+  skipSuccessfulRequests: true,
+  keyGenerator: clientIp
 });
 
 // Registro por IP: 10 cuentas por hora, para evitar creación masiva
 export const registerLimiter = rateLimit({
   ...common,
   windowMs: HOUR,
-  limit: 10
+  limit: 10,
+  keyGenerator: clientIp
 });

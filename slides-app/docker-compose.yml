@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      TRUST_CF_HEADER: "1"
+    volumes:
+      - ./backend/serviceAccountKey.json:/app/serviceAccountKey.json:ro
+    restart: unless-stopped
+
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8096:80"
+    depends_on:
+      - api
+    restart: unless-stopped
