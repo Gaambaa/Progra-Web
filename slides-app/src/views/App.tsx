@@ -4,12 +4,23 @@ import { HttpMicroserviceRepository } from '../infrastructure/HttpMicroserviceRe
 import { useProjectController } from '../controllers/useProjectController';
 import { useSlideController } from '../controllers/useSlideController';
 import type { Slide } from '../models/Slide';
+import type { User } from '../models/User';
 import EditorView from './containers/EditorView';
 import PresentationView from './containers/PresentationView';
 import './slides.css';
 
-export default function App() {
-  const repository = useMemo(() => new HttpMicroserviceRepository(), []);
+interface AppProps {
+  token: string;
+  user: User;
+  onLogout: () => void;
+}
+
+export default function App({ token, user, onLogout }: AppProps) {
+  // Si el backend responde 401 (token vencido), se cierra la sesión
+  const repository = useMemo(
+    () => new HttpMicroserviceRepository(token, onLogout),
+    [token, onLogout],
+  );
   const { projects, loading, error, createProject, deleteProject, updateProject } =
     useProjectController(repository);
   const { addContentSlide, updateSlide, deleteSlide } = useSlideController(updateProject);
@@ -108,14 +119,20 @@ export default function App() {
           <strong>Slides App</strong>
           <span>Editor de presentaciones · Fase 3</span>
         </div>
-        {project && (
-          <div className="slides-top-actions">
-            <span className="slides-project-name">{project.name}</span>
-            <button type="button" className="slides-btn slides-btn-primary rounded-lg font-semibold" onClick={startPresentation}>
-              ▶ Presentar
-            </button>
-          </div>
-        )}
+        <div className="slides-top-actions">
+          {project && (
+            <>
+              <span className="slides-project-name">{project.name}</span>
+              <button type="button" className="slides-btn slides-btn-primary rounded-lg font-semibold" onClick={startPresentation}>
+                ▶ Presentar
+              </button>
+            </>
+          )}
+          <span className="slides-user" title={user.email}>{user.name}</span>
+          <button type="button" className="slides-btn slides-btn-secondary" onClick={onLogout}>
+            Cerrar sesión
+          </button>
+        </div>
       </header>
 
       <main className="slides-main flex">

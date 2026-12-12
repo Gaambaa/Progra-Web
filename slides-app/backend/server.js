@@ -1,6 +1,7 @@
 
 import express from 'express';
 import db from './firebase.js';
+import { authRouter, requireAuth } from './auth.js';
 
 const app = express();
 const PORT = 3001;
@@ -9,10 +10,31 @@ app.use(express.json());
 
 const projects = db.collection('projects');
 
-// GET - Obtener todos los proyectos
+// Rutas públicas: registro, login y sesión actual
+app.use('/api/auth', authRouter);
+
+// Todas las rutas de proyectos exigen un JWT válido
+app.use('/api/projects', requireAuth);
+
+// Devuelve el proyecto solo si pertenece al usuario del token.
+// Si es de otro usuario responde como si no existiera (404).
+async function findOwnedProject(req) {
+  const ref = projects.doc(req.params.id);
+  const doc = await ref.get();
+
+  if (!doc.exists || doc.data().ownerId !== req.user.id) {
+    return null;
+  }
+
+  return { ref, doc };
+}
+
+// GET - Obtener los proyectos del usuario
 app.get('/api/projects', async (req, res) => {
   try {
-    const snapshot = await projects.get();
+    const snapshot = await projects
+      .where('ownerId', '==', req.user.id)
+      .get();
 
     const data = snapshot.docs.map(doc => ({
       ...doc.data(),
@@ -47,9 +69,12 @@ app.post('/api/projects', async (req, res) => {
       });
     }
 
-    await projects.doc(project.id).create(project);
+    // El dueño sale del token, nunca del body
+    const owned = { ...project, ownerId: req.user.id };
 
-    res.status(201).json(project);
+    await projects.doc(project.id).create(owned);
+
+    res.status(201).json(owned);
   } catch (error) {
     if (error.code === 6) {
       return res.status(409).json({
@@ -67,15 +92,15 @@ app.post('/api/projects', async (req, res) => {
 // PATCH - Actualizar un proyecto
 app.patch('/api/projects/:id', async (req, res) => {
   try {
-    const ref = projects.doc(req.params.id);
-    const doc = await ref.get();
+    const found = await findOwnedProject(req);
 
-    if (!doc.exists) {
+    if (!found) {
       return res.status(404).json({
         error: 'Proyecto no encontrado'
       });
     }
 
+    const { ref, doc } = found;
     const changes = {};
 
     for (const field of ['name', 'author', 'topic', 'slides']) {
@@ -130,16 +155,15 @@ app.patch('/api/projects/:id', async (req, res) => {
 // DELETE - Eliminar un proyecto
 app.delete('/api/projects/:id', async (req, res) => {
   try {
-    const ref = projects.doc(req.params.id);
-    const doc = await ref.get();
+    const found = await findOwnedProject(req);
 
-    if (!doc.exists) {
+    if (!found) {
       return res.status(404).json({
         error: 'Proyecto no encontrado'
       });
     }
 
-    await ref.delete();
+    await found.ref.delete();
 
     res.status(204).send();
   } catch (error) {

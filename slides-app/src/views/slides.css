@@ -81,3 +81,12 @@ body { display: block; min-width: 320px; }
 .slides-presentation-navigation { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #cbd5e1; }
 @media (max-width: 1250px) { .slides-editor { grid-template-columns: 155px minmax(0, 1fr); } .slides-fields { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #dce3ee; } }
 @media (max-width: 800px) { .slides-main { flex-direction: column; } .slides-projects-panel { flex: auto; border-right: 0; border-bottom: 1px solid #dce3ee; } .slides-editor { grid-template-columns: 1fr; } .slides-thumbnails { border-right: 0; } .slides-preview-panel { padding: 15px; } .slides-top-actions .slides-project-name { display: none; } .slides-presentation-navigation span { display: none; } }
+.slides-topbar .slides-user { font-size: 13px; font-weight: 600; color: #334155; }
+.slides-auth { display: flex; align-items: center; justify-content: center; padding: 24px; }
+.slides-auth-card { width: 100%; max-width: 380px; background: #fff; border: 1px solid #dce3ee; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+.slides-auth-brand { font-size: 23px; color: #1d4ed8; }
+.slides-auth-card h1 { font-size: 20px; font-weight: 700; margin: 4px 0 12px; }
+.slides-auth-card label { font-size: 13px; font-weight: 600; color: #334155; }
+.slides-auth-card .slides-helper { margin-top: 0; }
+.slides-auth-card .slides-btn-primary { margin-top: 10px; }
+.slides-auth-switch { border: 0; background: transparent; color: #1d4ed8; font: inherit; font-size: 13px; cursor: pointer; margin-top: 4px; }
